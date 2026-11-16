@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil - Champions Sports Gowa</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #050505;
+        --surface-color: #121212;
+        --surface-hover: #1a1a1a;
+        --text-main: #ffffff;
+        --text-muted: #888888;
+        --border-color: rgba(255, 255, 255, 0.1);
+        --border-hover: rgba(255, 255, 255, 0.3);
+        --font-main: "Inter", sans-serif;
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
+        --ok: #4ade80;
+        --warn: #ffaa00;
+        --bad: #ff5555;
+        --glass-bg: rgba(20, 20, 20, 0.45);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --glass-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: var(--font-main);
+        background: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: opacity 0.3s;
+      }
+      a:hover {
+        opacity: 0.7;
+      }
+      button,
+      input {
+        font-family: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--text-main);
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+      .ios-glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      header {
+        position: fixed;
+        top: 16px;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        border-radius: var(--radius-pill);
+        padding: 0.6rem 1.25rem;
+        max-width: 1280px;
+        width: calc(100% - 10%);
+        margin: 0 auto;
+      }
+      .logo {
+        font-size: 1.15rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        white-space: nowrap;
+      }
+      .logo-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--text-main);
+        border-radius: 50%;
+        display: inline-block;
+        margin: 0 1px;
+      }
+      .logo small {
+        font-weight: 400;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-left: 0.6rem;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+      .nav-links a:hover {
+        color: var(--text-main);
+        opacity: 1;
+      }
+      .nav-links a[aria-current="page"] {
+        color: var(--text-main);
+        border-bottom: 1px solid var(--text-main);
+      }
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+        border-radius: var(--radius-pill);
+        font-size: 0.82rem;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--text-main);
+        color: var(--bg-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.75rem;
+      }
+
+      main {
+        position: relative;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 110px 5% 80px;
+      }
+      main::before {
+        content: "";
+        position: fixed;
+        top: -200px;
+        left: 30%;
+        width: 900px;
+        height: 500px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(255, 255, 255, 0.05),
+          transparent 65%
+        );
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .page-head {
+        margin-bottom: 2rem;
+      }
+      .page-head h1 {
+        font-size: 2rem;
+      }
+      .page-head p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      /* Kartu profil kiri */
+      .side-card {
+        border-radius: var(--radius-lg);
+        padding: 2rem;
+        text-align: center;
+      }
+      .avatar-big {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: var(--text-main);
+        color: var(--bg-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 2rem;
+        margin: 0 auto 1.25rem;
+      }
+      .side-card h2 {
+        font-size: 1.4rem;
+        margin-bottom: 0.25rem;
+      }
+      .side-card .email {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+      }
+      .side-card .role {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-color);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+      }
+      .side-card .role::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--ok);
+      }
+      .side-actions {
+        display: grid;
+        gap: 0.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+      }
+      .side-actions button,
+      .side-actions a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--border-color);
+        font-size: 0.85rem;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          opacity 0.2s;
+      }
+      .side-actions button:hover,
+      .side-actions a:hover {
+        border-color: var(--text-main);
+        opacity: 1;
+      }
+      .side-actions .danger {
+        color: var(--bad);
+        border-color: rgba(255, 85, 85, 0.3);
+      }
+      .side-actions .danger:hover {
+        border-color: var(--bad);
+        background: rgba(255, 85, 85, 0.06);
+      }
+      .side-actions svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Form kanan */
+      .content {
+        display: grid;
+        gap: 1.5rem;
+      }
+      .card {
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+      }
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+      }
+      .card-head h2 {
+        font-size: 1.15rem;
+      }
+      .card-head p {
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .field {
+        margin-bottom: 1.1rem;
+      }
+      .field > label {
+        display: block;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        margin-bottom: 0.4rem;
+      }
+      .field input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-pill);
+        padding: 0.85rem 1.25rem;
+        color: var(--text-main);
+        font-size: 0.95rem;
+        transition:
+          border-color 0.3s,
+          background 0.3s;
+      }
+      .field input::placeholder {
+        color: #666;
+      }
+      .field input:hover {
+        border-color: var(--border-hover);
+      }
+      .field input:focus {
+        outline: none;
+        border-color: var(--text-main);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .field input[aria-invalid="true"] {
+        border-color: var(--bad);
+      }
+      .field input:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .hint {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 0.4rem;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: var(--text-main);
+        color: var(--bg-color);
+        padding: 0.85rem 1.75rem;
+        border-radius: var(--radius-pill);
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+      }
+      .btn-primary:hover {
+        transform: scale(1.03);
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .form-error {
+        display: none;
+        font-size: 0.85rem;
+        color: var(--bad);
+        background: rgba(255, 85, 85, 0.08);
+        border: 1px solid rgba(255, 85, 85, 0.3);
+        border-radius: var(--radius-md);
+        padding: 0.7rem 1rem;
+        margin-bottom: 1rem;
+      }
+      .form-error.show {
+        display: block;
+      }
+      .form-success {
+        display: none;
+        font-size: 0.85rem;
+        color: var(--ok);
+        background: rgba(74, 222, 128, 0.08);
+        border: 1px solid rgba(74, 222, 128, 0.3);
+        border-radius: var(--radius-md);
+        padding: 0.7rem 1rem;
+        margin-bottom: 1rem;
+      }
+      .form-success.show {
+        display: block;
+      }
+
+      /* Info toko */
+      .store-info {
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+      }
+      .store-row {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 1rem;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid var(--border-color);
+        font-size: 0.9rem;
+      }
+      .store-row:last-child {
+        border-bottom: none;
+      }
+      .store-row .lbl {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding-top: 3px;
+      }
+
+      .toast {
+        position: fixed;
+        top: 84px;
+        left: 50%;
+        transform: translate(-50%, -20px);
+        opacity: 0;
+        pointer-events: none;
+        border-radius: var(--radius-md);
+        padding: 0.9rem 1.5rem;
+        font-size: 0.9rem;
+        z-index: 2000;
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+        text-align: center;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .toast strong {
+        color: var(--ok);
+        font-weight: 500;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .side-card {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          text-align: left;
+          gap: 1.25rem;
+          align-items: center;
+        }
+        .avatar-big {
+          margin: 0;
+          width: 64px;
+          height: 64px;
+          font-size: 1.5rem;
+        }
+        .side-actions {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 640px) {
+        main {
+          padding-top: 100px;
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .card {
+          padding: 1.25rem;
+        }
+        .side-card {
+          padding: 1.5rem;
+        }
+        .store-row {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+        .user-chip span {
+          display: none;
+        }
+        .user-chip {
+          padding: 0.35rem;
+        }
+        .logo small {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-container ios-glass">
+        <a href="dashboard.html" class="logo"
+          >Champ<span class="logo-dot"></span>ons<small>Admin</small></a
+        >
+        <nav class="nav-links" aria-label="Menu admin">
+          <a href="kasir.html">Kasir</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="pesanan-senar.html">Pesanan senar</a>
+          <a href="produk.html">Produk</a>
+          <a href="stok.html">Stok masuk</a>
+          <a href="laporan-penjualan.html">Laporan</a>
+          <a href="piutang.html">Piutang</a>
+        </nav>
+        <a
+          href="profil.html"
+          class="user-chip"
+          aria-current="page"
+          aria-label="Profil akun"
+          ><span class="avatar">A</span><span>Pemilik</span></a
+        >
+      </div>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <h1>Profil</h1>
+        <p>Kelola akun dan keamanan.</p>
+      </div>
+
+      <div class="grid">
+        <!-- Kartu profil kiri -->
+        <aside class="side-card ios-glass">
+          <div class="avatar-big">A</div>
+          <div>
+            <h2 id="profilNama">Andre Sinyoman</h2>
+            <div class="email" id="profilEmail">andre@championsports.id</div>
+            <div class="role">Pemilik</div>
+          </div>
+          <div class="side-actions">
+            <a href="../index.html" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                ></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              Lihat toko publik
+            </a>
+            <button type="button" class="danger" id="logoutBtn">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              Keluar
+            </button>
+          </div>
+        </aside>
+
+        <!-- Form kanan -->
+        <div class="content">
+          <!-- Data pribadi -->
+          <section class="card ios-glass" aria-labelledby="dataTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="dataTitle">Data pribadi</h2>
+                <p>Nama dan kontak yang tampil di sistem internal.</p>
+              </div>
+            </div>
+
+            <div class="form-error" id="errData" role="alert"></div>
+            <div class="form-success" id="okData" role="status"></div>
+
+            <form id="formData" novalidate>
+              <div class="field">
+                <label for="fNama">Nama lengkap</label>
+                <input
+                  type="text"
+                  id="fNama"
+                  name="nama"
+                  value="Andre Sinyoman"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="grid2">
+                <div class="field">
+                  <label for="fEmail">Email</label>
+                  <input
+                    type="email"
+                    id="fEmail"
+                    name="email"
+                    value="andre@championsports.id"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="fHp">Nomor WhatsApp</label>
+                  <input
+                    type="tel"
+                    id="fHp"
+                    name="hp"
+                    value="0812xxxxxxxx"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fEmail2">Email toko (publik)</label>
+                <input
+                  type="email"
+                  id="fEmail2"
+                  name="email_toko"
+                  value="hello@championsports.example"
+                  autocomplete="email"
+                />
+                <div class="hint">
+                  Alamat ini yang muncul di footer toko publik.
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                  Simpan perubahan
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Ubah kata sandi -->
+          <section class="card ios-glass" aria-labelledby="pwTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="pwTitle">Kata sandi</h2>
+                <p>
+                  Ubah kata sandi secara berkala untuk menjaga keamanan akun.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-error" id="errPw" role="alert"></div>
+            <div class="form-success" id="okPw" role="status"></div>
+
+            <form id="formPw" novalidate>
+              <div class="field">
+                <label for="fPwLama">Kata sandi saat ini</label>
+                <input
+                  type="password"
+                  id="fPwLama"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+
+              <div class="grid2">
+                <div class="field">
+                  <label for="fPwBaru">Kata sandi baru</label>
+                  <input
+                    type="password"
+                    id="fPwBaru"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <div class="hint">Minimal 8 karakter.</div>
+                </div>
+                <div class="field">
+                  <label for="fPwUlang">Ulangi kata sandi baru</label>
+                  <input
+                    type="password"
+                    id="fPwUlang"
+                    autocomplete="new-password"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                  Ubah kata sandi
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Info toko -->
+          <section class="store-info ios-glass" aria-labelledby="storeTitle">
+            <div class="card-head">
+              <div>
+                <h2 id="storeTitle">Info toko</h2>
+                <p>
+                  Data ini tampil di halaman Toko Kami. Hubungi tim developer
+                  untuk mengubahnya.
+                </p>
+              </div>
+            </div>
+            <div class="store-row">
+              <div class="lbl">Nama</div>
+              <div>Champions Sports Gowa</div>
+            </div>
+            <div class="store-row">
+              <div class="lbl">Alamat</div>
+              <div>
+                Jl. H. Agus Salim No.16, Bonto Bontoa, Somba Opu, Kabupaten
+                Gowa, Sulawesi Selatan 92111
+              </div>
+            </div>
+            <div class="store-row">
+              <div class="lbl">Jam buka</div>
+              <div>
+                Senin – Sabtu: 10.00 – 20.00 WITA<br />Minggu: 11.00 – 18.00
+                WITA
+              </div>
+            </div>
+            <div class="store-row">
+              <div class="lbl">Telepon</div>
+              <div>+62 8xx xxxx xxxx</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div
+      class="toast ios-glass"
+      id="toast"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+
+      // ---- Form data pribadi ----
+      $("formData").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const err = $("errData"),
+          ok = $("okData");
+        err.classList.remove("show");
+        ok.classList.remove("show");
+        document
+          .querySelectorAll("#formData [aria-invalid]")
+          .forEach((x) => x.removeAttribute("aria-invalid"));
+
+        const nama = $("fNama").value.trim();
+        const email = $("fEmail").value.trim();
+        const hp = $("fHp").value.trim();
+        const emailToko = $("fEmail2").value.trim();
+
+        if (!nama) {
+          err.textContent = "Nama belum diisi.";
+          err.classList.add("show");
+          return $("fNama").focus();
+        }
+        if (!/^\S+@\S+\.\S+$/.test(email)) {
+          err.textContent = "Email tidak valid.";
+          err.classList.add("show");
+          return $("fEmail").focus();
+        }
+        if (!/^(\+62|62|0)8[0-9]{7,12}$/.test(hp.replace(/[\s-]/g, ""))) {
+          err.textContent = "Nomor WhatsApp tidak valid. Contoh: 081234567890.";
+          err.classList.add("show");
+          return $("fHp").focus();
+        }
+        if (emailToko && !/^\S+@\S+\.\S+$/.test(emailToko)) {
+          err.textContent = "Email toko tidak valid.";
+          err.classList.add("show");
+          return $("fEmail2").focus();
+        }
+
+        // Update tampilan kartu profil
+        $("profilNama").textContent = nama;
+        $("profilEmail").textContent = email;
+
+        ok.textContent = "Data berhasil disimpan.";
+        ok.classList.add("show");
+        toast("<strong>Tersimpan</strong><br>Data pribadi diperbarui.");
+      });
+
+      // ---- Form kata sandi ----
+      $("formPw").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const err = $("errPw"),
+          ok = $("okPw");
+        err.classList.remove("show");
+        ok.classList.remove("show");
+        document
+          .querySelectorAll("#formPw [aria-invalid]")
+          .forEach((x) => x.removeAttribute("aria-invalid"));
+
+        const lama = $("fPwLama").value;
+        const baru = $("fPwBaru").value;
+        const ulang = $("fPwUlang").value;
+
+        if (!lama) {
+          err.textContent = "Kata sandi saat ini belum diisi.";
+          err.classList.add("show");
+          return $("fPwLama").focus();
+        }
+        if (baru.length < 8) {
+          err.textContent = "Kata sandi baru minimal 8 karakter.";
+          err.classList.add("show");
+          return $("fPwBaru").focus();
+        }
+        if (baru !== ulang) {
+          err.textContent = "Kata sandi baru dan ulangannya tidak sama.";
+          err.classList.add("show");
+          return $("fPwUlang").focus();
+        }
+        if (baru === lama) {
+          err.textContent =
+            "Kata sandi baru tidak boleh sama dengan yang lama.";
+          err.classList.add("show");
+          return $("fPwBaru").focus();
+        }
+
+        // Di backend: verifikasi lama, hash baru, simpan.
+        $("formPw").reset();
+        ok.textContent = "Kata sandi berhasil diubah.";
+        ok.classList.add("show");
+        toast(
+          "<strong>Kata sandi diperbarui</strong><br>Gunakan kata sandi baru saat masuk berikutnya.",
+        );
+      });
+
+      // ---- Logout ----
+      $("logoutBtn").addEventListener("click", () => {
+        if (!confirm("Keluar dari akun?")) return;
+        // Di backend: POST /logout, hapus session, redirect.
+        window.location.href = "../login-register.html";
+      });
+
+      // ---- Toast ----
+      function toast(html) {
+        const t = $("toast");
+        t.innerHTML = html;
+        t.classList.add("show");
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => t.classList.remove("show"), 3200);
+      }
+    </script>
+  </body>
+</html>

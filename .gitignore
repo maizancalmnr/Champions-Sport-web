@@ -1,0 +1,16 @@
+# Sistem operasi
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Catatan dan berkas sementara
+*.log
+*.tmp
+
+# Disiapkan untuk tahap Laravel
+.env
+vendor/
+node_modules/
