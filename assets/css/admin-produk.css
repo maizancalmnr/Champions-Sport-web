@@ -1,32 +1,3 @@
-:root {
-  --bg-color: #050505;
-  --surface-color: #121212;
-  --surface-hover: #1a1a1a;
-  --text-main: #ffffff;
-  --text-muted: #888888;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(255, 255, 255, 0.3);
-  --font-main: "Inter", sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-  --ok: #4ade80;
-  --warn: #ffaa00;
-  --bad: #ff5555;
-
-  --glass-bg: rgba(20, 20, 20, 0.45);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
   font-family: var(--font-main);
   background-color: var(--bg-color);
@@ -40,15 +11,14 @@ a {
   color: inherit;
   transition: opacity 0.3s ease;
 }
-a:hover {
-  opacity: 0.7;
-}
+
 button,
 input,
 select,
 textarea {
   font-family: inherit;
 }
+
 button {
   cursor: pointer;
   border: none;
@@ -70,14 +40,6 @@ h2,
 h3 {
   font-weight: 500;
   letter-spacing: -0.02em;
-}
-
-.ios-glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
 }
 
 .sr-only {
@@ -141,10 +103,12 @@ header {
   font-size: 0.88rem;
   color: var(--text-muted);
 }
+
 .nav-links a:hover {
   color: var(--text-main);
   opacity: 1;
 }
+
 .nav-links a[aria-current="page"] {
   color: var(--text-main);
   border-bottom: 1px solid var(--text-main);
@@ -206,9 +170,11 @@ main::before {
   flex-wrap: wrap;
   margin-bottom: 1.75rem;
 }
+
 .page-head h1 {
   font-size: 2rem;
 }
+
 .page-head p {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -291,26 +257,31 @@ main::before {
 .search input {
   padding-left: 2.9rem;
 }
+
 .field textarea {
   border-radius: var(--radius-md);
   resize: vertical;
   min-height: 84px;
 }
+
 .field select option {
   background: #121212;
   color: #ffffff;
 }
+
 .field input::placeholder,
 .field textarea::placeholder,
 .search input::placeholder {
   color: #666666;
 }
+
 .search input:hover,
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
   border-color: var(--border-hover);
 }
+
 .search input:focus,
 .field input:focus,
 .field select:focus,
@@ -319,10 +290,12 @@ main::before {
   border-color: var(--text-main);
   background: rgba(255, 255, 255, 0.08);
 }
+
 .field input[aria-invalid="true"],
 .field select[aria-invalid="true"] {
   border-color: var(--bad);
 }
+
 .field input:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -335,6 +308,7 @@ main::before {
   padding-bottom: 0.5rem;
   margin-bottom: 0.75rem;
 }
+
 .filters.second {
   margin-bottom: 1.5rem;
 }
@@ -354,6 +328,7 @@ main::before {
   border-color: var(--text-main);
   color: var(--text-main);
 }
+
 .filter-btn[aria-pressed="true"] {
   background: var(--text-main);
   color: var(--bg-color);
@@ -399,6 +374,7 @@ main::before {
 .row:hover {
   background: var(--surface-hover);
 }
+
 .row.nonaktif .name {
   color: var(--text-muted);
 }
@@ -407,11 +383,13 @@ main::before {
   font-size: 1rem;
   font-weight: 500;
 }
+
 .sub {
   font-size: 0.78rem;
   color: var(--text-muted);
   margin-top: 0.1rem;
 }
+
 .tag {
   display: inline-block;
   font-size: 0.7rem;
@@ -422,6 +400,7 @@ main::before {
   margin-left: 0.5rem;
   vertical-align: middle;
 }
+
 .cell {
   font-size: 0.92rem;
 }
@@ -431,6 +410,7 @@ main::before {
   align-items: center;
   gap: 0.45rem;
 }
+
 .dot {
   width: 7px;
   height: 7px;
@@ -438,12 +418,15 @@ main::before {
   background: var(--ok);
   flex-shrink: 0;
 }
+
 .dot.menipis {
   background: var(--warn);
 }
+
 .dot.habis {
   background: var(--bad);
 }
+
 .dot.jasa {
   background: var(--text-muted);
 }
@@ -505,10 +488,12 @@ dialog::backdrop {
 .dlg-head h2 {
   font-size: 1.4rem;
 }
+
 .close-btn {
   font-size: 0.85rem;
   color: var(--text-muted);
 }
+
 .close-btn:hover {
   color: var(--text-main);
 }
@@ -520,6 +505,7 @@ dialog::backdrop {
 .field {
   margin-bottom: 1.1rem;
 }
+
 .field > label,
 .legend {
   display: block;
@@ -527,11 +513,13 @@ dialog::backdrop {
   color: var(--text-muted);
   margin-bottom: 0.4rem;
 }
+
 .hint {
   font-size: 0.78rem;
   color: var(--text-muted);
   margin-top: 0.4rem;
 }
+
 .grid2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -545,6 +533,7 @@ dialog::backdrop {
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.06);
 }
+
 .seg button {
   padding: 0.65rem 0.5rem;
   border-radius: var(--radius-pill);
@@ -554,16 +543,19 @@ dialog::backdrop {
     background 0.3s,
     color 0.3s;
 }
+
 .seg button[aria-pressed="true"] {
   background: var(--text-main);
   color: var(--bg-color);
   font-weight: 500;
 }
+
 .seg:disabled button,
 .seg.locked button {
   pointer-events: none;
   opacity: 0.6;
 }
+
 .seg.locked button[aria-pressed="true"] {
   opacity: 1;
 }
@@ -575,6 +567,7 @@ dialog::backdrop {
   font-size: 0.88rem;
   margin: 0.25rem 0 1.1rem;
 }
+
 .check input {
   margin-top: 0.2rem;
   accent-color: #ffffff;
@@ -582,6 +575,7 @@ dialog::backdrop {
   height: 16px;
   flex-shrink: 0;
 }
+
 .check span {
   color: var(--text-muted);
   font-size: 0.8rem;
@@ -595,6 +589,7 @@ dialog::backdrop {
   margin-bottom: 1.1rem;
   background: rgba(255, 255, 255, 0.02);
 }
+
 .box h3 {
   font-size: 0.95rem;
   margin-bottom: 0.75rem;
@@ -607,6 +602,7 @@ dialog::backdrop {
   margin-bottom: 0.5rem;
   align-items: center;
 }
+
 .sub-row input,
 .sub-row select {
   width: 100%;
@@ -622,18 +618,22 @@ dialog::backdrop {
   background: #121212;
   color: #fff;
 }
+
 .sub-row input:focus,
 .sub-row select:focus {
   outline: none;
   border-color: var(--text-main);
 }
+
 .sub-row input:disabled {
   opacity: 0.55;
 }
+
 .sub-row input[aria-invalid="true"],
 .sub-row select[aria-invalid="true"] {
   border-color: var(--bad);
 }
+
 .rm-btn {
   width: 36px;
   height: 36px;
@@ -642,10 +642,12 @@ dialog::backdrop {
   font-size: 1rem;
   color: var(--text-muted);
 }
+
 .rm-btn:hover {
   border-color: var(--bad);
   color: var(--bad);
 }
+
 .rm-spacer {
   width: 36px;
 }
@@ -663,6 +665,7 @@ dialog::backdrop {
   color: var(--text-muted);
   margin-top: 0.5rem;
 }
+
 .calc strong {
   color: var(--text-main);
   font-weight: 500;
@@ -678,6 +681,7 @@ dialog::backdrop {
   padding: 0.7rem 1rem;
   margin-bottom: 1rem;
 }
+
 .form-error.show {
   display: block;
 }
@@ -714,6 +718,7 @@ dialog::backdrop {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
 .toast strong {
   color: var(--ok);
   font-weight: 500;

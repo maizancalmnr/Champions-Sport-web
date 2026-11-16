@@ -1,32 +1,3 @@
-:root {
-  --bg-color: #050505;
-  --surface-color: #121212;
-  --surface-hover: #1a1a1a;
-  --text-main: #ffffff;
-  --text-muted: #888888;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(255, 255, 255, 0.3);
-  --font-main: "Inter", sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-  --ok: #4ade80;
-  --warn: #ffaa00;
-  --bad: #ff5555;
-
-  --glass-bg: rgba(20, 20, 20, 0.45);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
   font-family: var(--font-main);
   background-color: var(--bg-color);
@@ -40,18 +11,18 @@ a {
   color: inherit;
   transition: opacity 0.3s ease;
 }
-a:hover {
-  opacity: 0.7;
-}
+
 img {
   max-width: 100%;
   display: block;
 }
+
 button,
 select,
 input {
   font-family: inherit;
 }
+
 button {
   cursor: pointer;
   border: none;
@@ -79,14 +50,6 @@ h2,
 h3 {
   font-weight: 500;
   letter-spacing: -0.02em;
-}
-
-.ios-glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
 }
 
 /* Header */
@@ -152,17 +115,20 @@ header {
   background: rgba(255, 255, 255, 0.15);
   opacity: 1;
 }
+
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 1.5rem;
 }
+
 .nav-actions > a {
   display: flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
 }
+
 .nav-actions svg {
   width: 20px;
   height: 20px;
@@ -212,12 +178,14 @@ main::before {
   margin-bottom: 3rem;
   max-width: 640px;
 }
+
 .page-head h1 {
   font-size: 4rem;
   line-height: 1.1;
   margin-bottom: 1rem;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
 }
+
 .page-head p {
   color: #cccccc;
   font-size: 1.1rem;
@@ -275,9 +243,11 @@ main::before {
 .search input::placeholder {
   color: #666666;
 }
+
 .search input:hover {
   border-color: var(--border-hover);
 }
+
 .search input:focus {
   outline: none;
   border-color: var(--text-main);
@@ -350,6 +320,7 @@ main::before {
   text-underline-offset: 3px;
   font-size: 0.85rem;
 }
+
 .reset-btn:hover {
   color: var(--text-main);
 }
@@ -401,9 +372,11 @@ main::before {
   border-radius: 50%;
   background: currentColor;
 }
+
 .product-badge.sedikit {
   color: var(--warn);
 }
+
 .product-badge.habis {
   color: var(--bad);
 }
@@ -429,6 +402,7 @@ main::before {
 .product-card:hover .product-image img {
   transform: scale(1.05);
 }
+
 .product-card.is-habis .product-image img {
   opacity: 0.45;
 }
@@ -440,11 +414,13 @@ main::before {
   letter-spacing: 1px;
   margin-bottom: 0.5rem;
 }
+
 .product-title {
   font-size: 1.1rem;
   font-weight: 500;
   margin-bottom: 0.25rem;
 }
+
 .product-desc {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -458,6 +434,7 @@ main::before {
   margin-top: auto;
   gap: 0.5rem;
 }
+
 .product-price {
   font-size: 1.1rem;
   font-weight: 500;
@@ -511,6 +488,7 @@ main::before {
   font-size: 1.75rem;
   margin-bottom: 0.5rem;
 }
+
 .empty p {
   color: var(--text-muted);
   margin-bottom: 1.5rem;
@@ -553,6 +531,7 @@ main::before {
   font-size: 1.5rem;
   margin-bottom: 0.25rem;
 }
+
 .help-card p {
   color: var(--text-muted);
   font-size: 0.95rem;
@@ -594,6 +573,7 @@ footer {
 .footer-bottom address {
   font-style: normal;
 }
+
 .legal-links {
   display: flex;
   gap: 1.5rem;

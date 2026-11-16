@@ -1,31 +1,3 @@
-:root {
-  --bg-color: #050505;
-  --surface-color: #121212;
-  --surface-hover: #1a1a1a;
-  --text-main: #ffffff;
-  --text-muted: #888888;
-  --border-color: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(255, 255, 255, 0.3);
-  --font-main: "Inter", sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-  --bad: #ff5555;
-  --ok: #4ade80;
-
-  --glass-bg: rgba(20, 20, 20, 0.45);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
   font-family: var(--font-main);
   background-color: var(--bg-color);
@@ -39,9 +11,7 @@ a {
   color: inherit;
   transition: opacity 0.3s ease;
 }
-a:hover {
-  opacity: 0.7;
-}
+
 button {
   font-family: inherit;
   cursor: pointer;
@@ -49,6 +19,7 @@ button {
   background: none;
   color: inherit;
 }
+
 input {
   font-family: inherit;
 }
@@ -65,14 +36,6 @@ h2,
 h3 {
   font-weight: 500;
   letter-spacing: -0.02em;
-}
-
-.ios-glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
 }
 
 /* Header */
@@ -212,6 +175,7 @@ main::after {
   margin-bottom: 1.5rem;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
 }
+
 .intro > p {
   color: #cccccc;
   font-size: 1.1rem;
@@ -230,10 +194,12 @@ main::after {
   border-radius: var(--radius-md);
   padding: 1.25rem;
 }
+
 .intro-card h3 {
   font-size: 0.95rem;
   margin-bottom: 0.25rem;
 }
+
 .intro-card p {
   font-size: 0.85rem;
   color: var(--text-muted);
@@ -256,6 +222,7 @@ main::after {
   background: rgba(255, 255, 255, 0.06);
   margin-bottom: 1.25rem;
 }
+
 .tab {
   padding: 0.5rem 1rem;
   border-radius: var(--radius-pill);
@@ -271,6 +238,7 @@ main::after {
   color: var(--bg-color);
   font-weight: 500;
 }
+
 .tab[aria-selected="false"]:hover {
   color: var(--text-main);
 }
@@ -279,6 +247,7 @@ main::after {
   font-size: 1.5rem;
   margin-bottom: 0.25rem;
 }
+
 .panel-head p {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -326,14 +295,17 @@ main::after {
 .field input::placeholder {
   color: #666666;
 }
+
 .field input:hover {
   border-color: var(--border-hover);
 }
+
 .field input:focus {
   outline: none;
   border-color: var(--text-main);
   background: rgba(255, 255, 255, 0.08);
 }
+
 .field input[aria-invalid="true"] {
   border-color: var(--bad);
 }
@@ -350,6 +322,7 @@ main::after {
 .toggle-pw:hover {
   color: var(--text-main);
 }
+
 .input-wrap input[type="password"],
 .input-wrap input.pw-visible {
   padding-right: 5.5rem;
@@ -377,6 +350,7 @@ main::after {
   height: 16px;
   flex-shrink: 0;
 }
+
 .check a {
   color: var(--text-main);
   text-decoration: underline;
@@ -461,6 +435,7 @@ main::after {
   color: var(--text-muted);
   margin-top: 1rem;
 }
+
 .switch-note button {
   color: var(--text-main);
   text-decoration: underline;
