@@ -2,6 +2,8 @@
 
 Aplikasi web untuk **Toko Champions Sports Gowa**, toko perlengkapan bulutangkis di Jl. H. Agus Salim No.16, Somba Opu, Kabupaten Gowa. Proyek PjBL mata kuliah Desain dan Pemrograman Web.
 
+Dibuat oleh **Muh. Maizan Almanar** (47125037), D4 Teknik Komputer dan Jaringan, Politeknik Negeri Ujung Pandang, 2026.
+
 ## Tentang proyek
 
 Pemilik toko masih mencatat penjualan memakai nota dan tidak mencatat stok. Web ini dibuat untuk dua kebutuhan:
@@ -21,27 +23,27 @@ Tahap berikutnya: dipindahkan ke **Laravel + MySQL** (Blade template, autentikas
 
 **Publik**
 
-| Halaman          | File                  |
-| ---------------- | --------------------- |
-| Beranda          | `index.html`          |
-| Katalog          | `katalog.html`        |
-| Detail barang    | `detail-barang.html`  |
-| Pasang senar     | `senar.html`          |
-| Toko kami        | `toko-kami.html`      |
+| Halaman | File |
+| --- | --- |
+| Beranda | `index.html` |
+| Katalog | `katalog.html` |
+| Detail barang | `detail-barang.html` |
+| Pasang senar | `senar.html` |
+| Toko kami | `toko-kami.html` |
 | Masuk dan daftar | `login-register.html` |
 
 **Admin** (folder `admin/`)
 
-| Halaman           | File                           |
-| ----------------- | ------------------------------ |
-| Dashboard         | `admin/dashboard.html`         |
-| Kasir             | `admin/kasir.html`             |
-| Produk            | `admin/produk.html`            |
-| Stok              | `admin/stok.html`              |
-| Pesanan senar     | `admin/pesanan-senar.html`     |
-| Piutang           | `admin/piutang.html`           |
+| Halaman | File |
+| --- | --- |
+| Dashboard | `admin/dashboard.html` |
+| Kasir | `admin/kasir.html` |
+| Produk | `admin/produk.html` |
+| Stok | `admin/stok.html` |
+| Pesanan senar | `admin/pesanan-senar.html` |
+| Piutang | `admin/piutang.html` |
 | Laporan penjualan | `admin/laporan-penjualan.html` |
-| Profil            | `admin/profil.html`            |
+| Profil | `admin/profil.html` |
 
 ## Struktur folder
 
