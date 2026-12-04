@@ -482,3 +482,13 @@ main::after {
     padding: 1.75rem;
   }
 }
+
+/* BARU */
+a.btn-google {
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+a.btn-google:hover {
+    opacity: 1;
+}

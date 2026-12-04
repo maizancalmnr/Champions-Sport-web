@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" />
     <title>Katalog - Champions Sports Gowa</title>
     <meta
       name="description"
@@ -20,11 +21,14 @@
   <body>
     <header>
       <div class="nav-container ios-glass">
-        <a href="{{ url('/') }}" class="logo"
-          >Champ<span class="logo-dot"></span>ons</a
-        >
-        <!-- NAVBAR DIPERBAIKI -->
+        <a href="{{ url('/') }}" class="logo logo-image">
+          <img
+            src="{{ asset('assets/img/logo-champions.png') }}"
+            alt="Champions Sports Gowa"
+          />
+        </a>
         <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="{{ url('/') }}">Beranda</a>
           <a href="{{ url('/katalog') }}" aria-current="page">Katalog</a>
           <a href="{{ url('/senar') }}">Pasang senar</a>
           <a href="{{ url('/toko-kami') }}">Toko kami</a>
@@ -36,7 +40,18 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </a>
-          <a href="{{ url('/login') }}" class="login-btn">Masuk</a>
+          @auth
+            @php
+              $bolehAdmin = \App\Http\Middleware\EnsureAdmin::bolehMasukAdmin(auth()->user());
+            @endphp
+            <a
+              href="{{ $bolehAdmin ? route('profil') : route('akun') }}"
+              class="login-btn user-name"
+              title="{{ auth()->user()->name }}"
+            >{{ auth()->user()->name }}</a>
+          @else
+            <a href="{{ url('/login') }}" class="login-btn">Masuk</a>
+          @endauth
         </div>
       </div>
     </header>
@@ -86,29 +101,11 @@
             <button class="filter-btn" aria-pressed="true" data-cat="semua">
               Semua
             </button>
-            <button class="filter-btn" aria-pressed="false" data-cat="Raket">
-              Raket
-            </button>
-            <button
-              class="filter-btn"
-              aria-pressed="false"
-              data-cat="Senar & grip"
-            >
-              Senar & grip
-            </button>
-            <button class="filter-btn" aria-pressed="false" data-cat="Sepatu">
-              Sepatu
-            </button>
-            <button class="filter-btn" aria-pressed="false" data-cat="Pakaian">
-              Pakaian
-            </button>
-            <button
-              class="filter-btn"
-              aria-pressed="false"
-              data-cat="Tas & aksesori"
-            >
-              Tas & aksesori
-            </button>
+            @foreach ($categories as $k)
+              <button class="filter-btn" aria-pressed="false" data-cat="{{ $k }}">
+                {{ $k }}
+              </button>
+            @endforeach
             <span class="filter-sep" aria-hidden="true"></span>
             <button class="filter-btn" id="hanyaReady" aria-pressed="false">
               Hanya yang ada stok
@@ -121,39 +118,8 @@
           <button class="reset-btn" id="resetBtn" hidden>Hapus filter</button>
         </div>
 
-        <!-- LOOPING PRODUK DARI DATABASE -->
-        <div class="product-grid" id="grid">
-            @foreach($products as $product)
-                <article class="product-card ios-glass">
-                    <div style="height: 150px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; border-radius: 12px; margin-bottom: 12px;">
-                        <span style="color: rgba(255,255,255,0.3); font-size: 0.8rem;">Gambar Produk</span>
-                    </div>
-                    
-                    <div class="product-info">
-                        <span style="font-size: 0.75rem; color: #60a5fa; text-transform: uppercase; letter-spacing: 1px;">{{ $product->category->name }}</span>
-                        <h3 style="font-size: 1.1rem; margin: 4px 0; font-weight: 600;">{{ $product->name }}</h3>
-                        
-                        <p style="color: #34d399; font-weight: 700; font-size: 1rem; margin-top: 8px;">
-                            Rp {{ number_format($product->base_price, 0, ',', '.') }}
-                        </p>
-
-                        @php
-                            $totalStok = $product->variants->sum('stock');
-                        @endphp
-                        
-                        <div style="margin-top: 12px;">
-                            @if($totalStok > 5)
-                                <span style="background: rgba(34, 197, 94, 0.15); color: #4ade80; padding: 4px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 500;">Tersedia</span>
-                            @elseif($totalStok > 0)
-                                <span style="background: rgba(234, 179, 8, 0.15); color: #facc15; padding: 4px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 500;">Tinggal Sedikit</span>
-                            @else
-                                <span style="background: rgba(239, 68, 68, 0.15); color: #f87171; padding: 4px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 500;">Habis</span>
-                            @endif
-                        </div>
-                    </div>
-                </article>
-            @endforeach
-        </div>
+        {{-- Grid dikosongkan; katalog.js yang merender kartu dari window.dbKatalog --}}
+        <div class="product-grid" id="grid"></div>
 
         <div class="more-wrap">
           <button class="btn-outline" id="moreBtn" hidden>
@@ -169,7 +135,7 @@
               WhatsApp, kami cek stoknya.
             </p>
           </div>
-          <a href="https://wa.me/628xxxxxxxxxx" class="btn-primary"
+          <a href="https://wa.me/6285234563169" class="btn-primary"
             >Tanya lewat WhatsApp</a
           >
         </div>
@@ -179,13 +145,19 @@
     <footer>
       <div class="container">
         <div class="footer-bottom">
-          <div class="logo" style="font-size: 1.5rem; color: var(--text-main)">
-            Champ<span class="logo-dot"></span>ons
-          </div>
+          <a
+            href="{{ url('/') }}"
+            class="logo logo-image logo-footer"
+            aria-label="Champions Sports Gowa"
+          >
+            <img
+              src="{{ asset('assets/img/logo-champions.png') }}"
+              alt="Champions Sports Gowa"
+            />
+          </a>
           <address>
             Champions Sports Gowa, Jl. H. Agus Salim No.16, Somba Opu
           </address>
-          <!-- FOOTER DIPERBAIKI -->
           <div class="legal-links">
             <a href="{{ url('/toko-kami') }}">Kebijakan privasi</a>
             <a href="{{ url('/toko-kami') }}">Syarat penggunaan</a>
@@ -194,6 +166,10 @@
       </div>
     </footer>
 
+    <script>
+      window.dbKatalog = @json($katalogData);
+      window.dbDetailUrl = "{{ url('/detail-barang') }}";
+    </script>
     <script src="{{ asset('assets/js/katalog.js') }}"></script>
   </body>
 </html>

@@ -6,7 +6,22 @@ use Illuminate\Database\Eloquent\Model;
 
 class Sale extends Model
 {
-    protected $fillable = ['invoice_number', 'user_id', 'total_amount', 'payment_method'];
+    protected $fillable = [
+        'invoice_number',
+        'user_id',
+        'total_amount',
+        'payment_method',
+        'payment_status',
+        'gateway_reference',
+        'qr_string',
+        'expires_at',
+        'paid_at',
+    ];
+
+    protected $casts = [
+        'expires_at' => 'datetime',
+        'paid_at'    => 'datetime',
+    ];
 
     public function items()
     {

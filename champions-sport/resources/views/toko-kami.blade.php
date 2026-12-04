@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" />
     <title>Toko Kami - Champions Sports Gowa</title>
     <meta
       name="description"
@@ -22,10 +23,14 @@
     <header>
       <div class="nav-container ios-glass">
         <!-- Link Logo & Navigasi diperbaiki -->
-        <a href="{{ url('/') }}" class="logo"
-          >Champ<span class="logo-dot"></span>ons</a
-        >
+        <a href="{{ url('/') }}" class="logo logo-image">
+          <img
+            src="{{ asset('assets/img/logo-champions.png') }}"
+            alt="Champions Sports Gowa"
+          />
+        </a>
         <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="{{ url('/') }}">Beranda</a>
           <a href="{{ url('/katalog') }}">Katalog</a>
           <a href="{{ url('/senar') }}">Pasang senar</a>
           <a href="{{ url('/toko-kami') }}" aria-current="page">Toko kami</a>
@@ -37,7 +42,18 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </a>
-          <a href="{{ url('/login') }}" class="login-btn">Masuk</a>
+          @auth
+            @php
+              $bolehAdmin = \App\Http\Middleware\EnsureAdmin::bolehMasukAdmin(auth()->user());
+            @endphp
+            <a
+              href="{{ $bolehAdmin ? route('profil') : route('akun') }}"
+              class="login-btn user-name"
+              title="{{ auth()->user()->name }}"
+            >{{ auth()->user()->name }}</a>
+          @else
+            <a href="{{ url('/login') }}" class="login-btn">Masuk</a>
+          @endauth
         </div>
       </div>
     </header>
@@ -79,7 +95,7 @@
             <div class="info-row">
               <div class="lbl">Kontak</div>
               <div class="val">
-                +62 8xx xxxx xxxx (WhatsApp)<small
+                +62 8523 4563 196 (WhatsApp)<small
                   >Balasan cepat di jam buka toko.</small
                 >
               </div>
@@ -104,7 +120,7 @@
                   <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
               </a>
-              <a href="https://wa.me/628xxxxxxxxxx" class="btn-outline"
+              <a href="https://wa.me/6285234563196" class="btn-outline"
                 >Hubungi lewat WhatsApp</a
               >
             </div>
@@ -209,9 +225,16 @@
     <footer>
       <div class="container">
         <div class="footer-bottom">
-          <div class="logo" style="font-size: 1.5rem; color: var(--text-main)">
-            Champ<span class="logo-dot"></span>ons
-          </div>
+          <a
+            href="{{ url('/') }}"
+            class="logo logo-image logo-footer"
+            aria-label="Champions Sports Gowa"
+          >
+            <img
+              src="{{ asset('assets/img/logo-champions.png') }}"
+              alt="Champions Sports Gowa"
+            />
+          </a>
           <address>
             Champions Sports Gowa, Jl. H. Agus Salim No.16, Somba Opu
           </address>

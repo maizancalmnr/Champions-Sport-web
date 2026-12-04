@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" />
     <title>Masuk atau Daftar - Champions Sports Gowa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,10 +19,14 @@
     <header>
       <div class="nav-container ios-glass">
         <!-- Link Logo & Navigasi diperbaiki -->
-        <a href="{{ url('/') }}" class="logo"
-          >Champ<span class="logo-dot"></span>ons</a
-        >
+        <a href="{{ url('/') }}" class="logo logo-image">
+          <img
+            src="{{ asset('assets/img/logo-champions.png') }}"
+            alt="Champions Sports Gowa"
+          />
+        </a>
         <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="{{ url('/') }}">Beranda</a>
           <a href="{{ url('/katalog') }}">Katalog</a>
           <a href="{{ url('/senar') }}">Pasang senar</a>
           <a href="{{ url('/toko-kami') }}">Toko kami</a>
@@ -80,9 +85,9 @@
             </div>
 
             <!-- Form Login: Ditambahkan @csrf -->
-            <form id="form-login" action="#" method="post" novalidate>
+            <form id="form-login" action="{{ route('login') }}" method="post" novalidate>
               @csrf
-              <div class="form-error" id="login-error" role="alert"></div>
+              <div class="form-error {{ $errors->any() ? 'show' : '' }}" id="login-error" role="alert">{{ $errors->first() }}</div>
 
               <div class="field">
                 <label for="login-email">Email</label>
@@ -130,7 +135,7 @@
 
             <div class="divider">atau</div>
 
-            <button type="button" class="btn-google">
+            <a href="{{ route('auth.google') }}" class="btn-google">
               <svg
                 width="18"
                 height="18"
@@ -154,8 +159,8 @@
                   d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"
                 />
               </svg>
-              Masuk dengan Google
-            </button>
+              Lanjut dengan Google
+            </a>
 
             <p class="switch-note">
               Belum punya akun?
@@ -275,7 +280,7 @@
 
             <div class="divider">atau</div>
 
-            <button type="button" class="btn-google">
+            <a href="{{ route('auth.google') }}" class="btn-google">
               <svg
                 width="18"
                 height="18"
@@ -299,8 +304,8 @@
                   d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"
                 />
               </svg>
-              Daftar dengan Google
-            </button>
+              Lanjut dengan Google
+            </a>
 
             <p class="switch-note">
               Sudah punya akun?

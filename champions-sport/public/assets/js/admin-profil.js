@@ -116,9 +116,7 @@ $("formData").addEventListener("submit", async (e) => {
     $("profilEmail").textContent = u.email;
     const inisial = (u.nama.trim().charAt(0) || "A").toUpperCase();
     const avatarBesar = document.querySelector(".avatar-big");
-    const avatarChip = document.querySelector(".user-chip .avatar");
     if (avatarBesar) avatarBesar.textContent = inisial;
-    if (avatarChip) avatarChip.textContent = inisial;
 
     ok.textContent = "Data berhasil disimpan.";
     ok.classList.add("show");

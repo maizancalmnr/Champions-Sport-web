@@ -1,0 +1,229 @@
+/*
+  admin-sidebar.css
+  Sidebar kaca (liquid glass) untuk semua halaman admin.
+  Dipasang dari resources/views/layouts/admin.blade.php.
+  Memakai variabel dan kelas .ios-glass dari base.css.
+*/
+
+:root {
+    /* jarak pil dari tepi atas = jarak samping halaman (5%, maks 64px) */
+    --sb-top: min(5vw, 64px);
+}
+
+body main {
+    padding-top: calc(var(--sb-top) + 65px);
+}
+
+/* Tombol di pojok kanan atas */
+.sb-toggle {
+    position: fixed;
+    top: var(--sb-top);
+    right: max(5vw, calc((100vw - 1280px) / 2));
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.35rem 0.35rem 0.35rem 1.15rem;
+    border-radius: var(--radius-pill);
+    color: var(--text-main);
+    font-size: 0.88rem;
+    transition: border-color 0.3s;
+}
+
+.sb-toggle:hover {
+    border-color: var(--border-hover);
+}
+
+.sb-toggle-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sb-toggle-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* Latar gelap di belakang panel */
+.sb-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1290;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.sb-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Panel kaca dari kanan */
+.sb-panel.ios-glass {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: min(320px, calc(100vw - 24px));
+    z-index: 1300;
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    background:
+        linear-gradient(
+            160deg,
+            rgba(255, 255, 255, 0.1),
+            rgba(255, 255, 255, 0) 45%
+        ),
+        rgba(18, 18, 18, 0.62);
+    transform: translateX(calc(100% + 24px));
+    visibility: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0.35s;
+}
+
+.sb-panel.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.sb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.sb-logo {
+    font-size: 1.15rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.sb-logo-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--text-main);
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 1px;
+}
+
+.sb-logo small {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-left: 0.6rem;
+}
+
+.sb-close {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding: 0.4rem 0.2rem;
+}
+
+.sb-close:hover {
+    color: var(--text-main);
+}
+
+.sb-nav {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.sb-link {
+    display: block;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.sb-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    opacity: 1;
+}
+
+.sb-link[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.sb-foot {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.sb-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+}
+
+.sb-user:hover {
+    background: rgba(255, 255, 255, 0.06);
+    opacity: 1;
+}
+
+.sb-user[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.sb-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--text-main);
+    color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* Kunci scroll halaman saat panel terbuka */
+body.sb-lock {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sb-panel.ios-glass,
+    .sb-backdrop {
+        transition: none;
+    }
+}
+
+/* Jangan ikut tercetak (Laporan memakai window.print) */
+@media print {
+    .sb-toggle,
+    .sb-panel,
+    .sb-backdrop {
+        display: none !important;
+    }
+}

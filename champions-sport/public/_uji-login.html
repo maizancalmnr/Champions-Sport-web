@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Uji Login</title></head>
+<body>
+<p id="status">Menyiapkan sesi uji…</p>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const next = q.get("next") || "/";
+  try {
+    const halaman = await fetch("/login", { credentials: "same-origin" });
+    const html = await halaman.text();
+    const cocok = html.match(/name="_token" value="([^"]+)"/);
+    if (!cocok) {
+      document.getElementById("status").textContent = "TOKEN_TIDAK_DITEMUKAN";
+      return;
+    }
+    const data = new FormData();
+    data.append("_token", cocok[1]);
+    data.append("email", q.get("email") || "uji-user@example.test");
+    data.append("password", q.get("password") || "uji-user-123");
+    await fetch("/login", {
+      method: "POST",
+      body: data,
+      credentials: "same-origin",
+      redirect: "follow",
+    });
+    location.replace(next);
+  } catch (e) {
+    document.getElementById("status").textContent = "GAGAL: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>

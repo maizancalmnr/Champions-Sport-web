@@ -1,850 +1,1175 @@
 body {
-  font-family: var(--font-main);
-  background: var(--bg-color);
-  color: var(--text-main);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+    font-family: var(--font-main);
+    background: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
-  text-decoration: none;
-  color: inherit;
-  transition: opacity 0.3s;
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s;
 }
 
 button,
 input,
 select {
-  font-family: inherit;
+    font-family: inherit;
 }
 
 button {
-  cursor: pointer;
-  border: none;
-  background: none;
-  color: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--text-main);
-  outline-offset: 3px;
+    outline: 2px solid var(--text-main);
+    outline-offset: 3px;
 }
 
 h1,
 h2,
 h3 {
-  font-weight: 500;
-  letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
 }
 
 .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 [hidden] {
-  display: none !important;
+    display: none !important;
 }
 
 header {
-  position: fixed;
-  top: 16px;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
+    position: fixed;
+    top: 16px;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
 }
 
 .nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  border-radius: var(--radius-pill);
-  padding: 0.6rem 1.25rem;
-  max-width: 1280px;
-  width: calc(100% - 10%);
-  margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-radius: var(--radius-pill);
+    padding: 0.6rem 1.25rem;
+    max-width: 1280px;
+    width: calc(100% - 10%);
+    margin: 0 auto;
 }
 
 .logo {
-  font-size: 1.15rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  white-space: nowrap;
+    font-size: 1.15rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
 }
 
 .logo-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--text-main);
-  border-radius: 50%;
-  display: inline-block;
-  margin: 0 1px;
+    width: 6px;
+    height: 6px;
+    background: var(--text-main);
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 1px;
 }
 
 .logo small {
-  font-weight: 400;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-left: 0.6rem;
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-left: 0.6rem;
 }
 
 .nav-links {
-  display: flex;
-  gap: 1.5rem;
-  font-size: 0.88rem;
-  color: var(--text-muted);
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
 }
 
 .nav-links a:hover {
-  color: var(--text-main);
-  opacity: 1;
+    color: var(--text-main);
+    opacity: 1;
 }
 
 .nav-links a[aria-current="page"] {
-  color: var(--text-main);
-  border-bottom: 1px solid var(--text-main);
+    color: var(--text-main);
+    border-bottom: 1px solid var(--text-main);
 }
 
 .user-chip {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 0.35rem 0.9rem 0.35rem 0.35rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.35rem 0.9rem 0.35rem 0.35rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .avatar {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--text-main);
-  color: var(--bg-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 0.75rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--text-main);
+    color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.75rem;
 }
 
 main {
-  position: relative;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 110px 5% 80px;
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 110px 5% 80px;
+}
+
+/* BARU: navbar sekarang tombol kecil di kanan atas (sidebar), jadi isi halaman
+   dinaikkan sampai judul sejajar dengan tombol itu. Khusus layar, bukan cetak. */
+@media screen {
+    body main {
+        padding-top: calc(var(--sb-top) - 12.5px);
+    }
 }
 
 main::before {
-  content: "";
-  position: fixed;
-  top: -200px;
-  left: 30%;
-  width: 900px;
-  height: 500px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.05),
-    transparent 65%
-  );
-  pointer-events: none;
-  z-index: -1;
+    content: "";
+    position: fixed;
+    top: -200px;
+    left: 30%;
+    width: 900px;
+    height: 500px;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 255, 255, 0.05),
+        transparent 65%
+    );
+    pointer-events: none;
+    z-index: -1;
 }
 
+/* BERUBAH: align-items flex-start supaya judul dan tombol sama-sama di atas */
 .page-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
 }
 
 .page-head h1 {
-  font-size: 2rem;
+    font-size: 2rem;
 }
 
 .page-head p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-top: 0.25rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
 }
 
+/* BERUBAH: margin-right memberi ruang untuk pil sidebar di kanan atas,
+   tombol berhenti tepat di kirinya */
 .actions {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-right: 9.5rem;
 }
 
 .btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--text-main);
-  color: var(--bg-color);
-  padding: 0.85rem 1.6rem;
-  border-radius: var(--radius-pill);
-  font-weight: 500;
-  font-size: 0.9rem;
-  transition: transform 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--text-main);
+    color: var(--bg-color);
+    padding: 0.85rem 1.6rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: transform 0.2s;
 }
 
 .btn-primary:hover {
-  transform: scale(1.03);
+    transform: scale(1.03);
 }
 
 .btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid var(--border-color);
-  padding: 0.85rem 1.6rem;
-  border-radius: var(--radius-pill);
-  font-weight: 500;
-  font-size: 0.9rem;
-  transition: background 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border-color);
+    padding: 0.85rem 1.6rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.3s;
 }
 
 .btn-outline:hover {
-  background: var(--surface-color);
+    background: var(--surface-color);
+}
+
+/* BARU: tinggi tombol disamakan dengan pil sidebar (sekitar 49px) */
+.actions .btn-outline,
+.actions .btn-primary {
+    height: 49px;
+    padding: 0 1.5rem;
+    align-items: center;
 }
 
 .btn-outline svg,
 .btn-primary svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* Period + range */
 .period-row {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-bottom: 1.25rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
 }
 
 .seg {
-  display: inline-grid;
-  grid-template-columns: repeat(4, auto);
-  padding: 0.25rem;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
+    display: inline-grid;
+    grid-template-columns: repeat(4, auto);
+    padding: 0.25rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.06);
 }
 
 .seg button {
-  padding: 0.55rem 1.1rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  transition:
-    background 0.3s,
-    color 0.3s;
-  white-space: nowrap;
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition:
+        background 0.3s,
+        color 0.3s;
+    white-space: nowrap;
 }
 
 .seg button[aria-pressed="true"] {
-  background: var(--text-main);
-  color: var(--bg-color);
-  font-weight: 500;
+    background: var(--text-main);
+    color: var(--bg-color);
+    font-weight: 500;
 }
 
 .seg button[aria-pressed="false"]:hover {
-  color: var(--text-main);
+    color: var(--text-main);
 }
 
 .custom-range {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  flex-wrap: wrap;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
-  padding: 0.35rem 0.35rem 0.35rem 0.9rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.35rem 0.35rem 0.9rem;
 }
 
 .custom-range label {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
 .custom-range input {
-  background: transparent;
-  border: none;
-  color: var(--text-main);
-  font-size: 0.88rem;
-  padding: 0.4rem;
-  color-scheme: dark;
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 0.88rem;
+    padding: 0.4rem;
+    color-scheme: dark;
 }
 
 .custom-range button {
-  background: var(--text-main);
-  color: var(--bg-color);
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  font-weight: 500;
+    background: var(--text-main);
+    color: var(--bg-color);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 500;
 }
 
-/* Filter */
+/* Filter
+   BERUBAH: tidak ada scroll samping. Pil turun ke baris baru kalau tidak muat.
+   Kategori ada di baris atas, filter bayar di baris sendiri (lewat .filter-sep). */
 .filters {
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    row-gap: 0.65rem;
+    margin-bottom: 1.25rem;
 }
 
 .filter-btn {
-  background: transparent;
-  border: 1px solid var(--border-color);
-  padding: 0.5rem 1.1rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  transition: all 0.3s;
-  white-space: nowrap;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: all 0.3s;
+    white-space: nowrap;
 }
 
 .filter-btn:hover {
-  border-color: var(--text-main);
-  color: var(--text-main);
+    border-color: var(--text-main);
+    color: var(--text-main);
 }
 
 .filter-btn[aria-pressed="true"] {
-  background: var(--text-main);
-  color: var(--bg-color);
-  border-color: var(--text-main);
+    background: var(--text-main);
+    color: var(--bg-color);
+    border-color: var(--text-main);
 }
 
+/* BERUBAH: dulu garis tipis 1px, sekarang pemisah baris penuh (tak terlihat) */
 .filter-sep {
-  width: 1px;
-  height: 20px;
-  background: var(--border-color);
-  margin: 0 0.25rem;
-  align-self: center;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 0;
+    margin: 0;
+    background: none;
 }
 
 /* Stats */
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .stat {
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.4rem;
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.4rem;
 }
 
 .stat .label {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
 }
 
 .stat .value {
-  font-size: 1.75rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
 .stat .note {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-top: 0.35rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.35rem;
 }
 
 .stat .value.ok {
-  color: var(--ok);
+    color: var(--ok);
 }
 
 .stat .value.warn {
-  color: var(--warn);
+    color: var(--warn);
 }
 
 /* Grid */
 .grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 1.5rem;
-  align-items: start;
-  margin-bottom: 1.5rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
 }
 
 .card {
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
 }
 
 .card h2 {
-  font-size: 1.15rem;
-  margin-bottom: 1.25rem;
+    font-size: 1.15rem;
+    margin-bottom: 1.25rem;
 }
 
 .card h3 {
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
 }
 
 /* Chart */
 .chart-wrap {
-  position: relative;
-  height: 220px;
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  border-bottom: 1px solid var(--border-color);
-  padding-top: 1.5rem;
+    position: relative;
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-color);
+    padding-top: 1.5rem;
 }
 
 .chart-max {
-  position: absolute;
-  top: 0;
-  left: 0;
-  font-size: 0.72rem;
-  color: var(--text-muted);
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 0.72rem;
+    color: var(--text-muted);
 }
 
 .bar {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-radius: 4px 4px 0 0;
-  cursor: pointer;
-  position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-radius: 4px 4px 0 0;
+    cursor: pointer;
+    position: relative;
 }
 
 .bar i {
-  display: block;
-  width: 100%;
-  max-width: 36px;
-  background: rgba(255, 255, 255, 0.35);
-  border-radius: 4px 4px 0 0;
-  min-height: 2px;
-  transition: background 0.2s;
+    display: block;
+    width: 100%;
+    max-width: 36px;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 4px 4px 0 0;
+    min-height: 2px;
+    transition: background 0.2s;
 }
 
 .bar:hover i {
-  background: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.75);
 }
 
 .bar:hover .tip {
-  opacity: 1;
+    opacity: 1;
 }
 
 .tip {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.9);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 0.35rem 0.6rem;
-  font-size: 0.7rem;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
-  margin-bottom: 0.35rem;
-  z-index: 2;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    margin-bottom: 0.35rem;
+    z-index: 2;
 }
 
 .axis {
-  display: flex;
-  gap: 4px;
-  margin-top: 0.4rem;
+    display: flex;
+    gap: 4px;
+    margin-top: 0.4rem;
 }
 
 .axis span {
-  flex: 1;
-  min-width: 0;
-  text-align: center;
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  overflow: hidden;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    overflow: hidden;
 }
 
 .chart-legend {
-  display: flex;
-  gap: 1rem;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-top: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
 }
 
 /* Breakdown */
 .rank {
-  display: grid;
-  gap: 0.9rem;
+    display: grid;
+    gap: 0.9rem;
 }
 
 .rank-row .top {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.85rem;
-  margin-bottom: 0.35rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
 }
 
 .rank-row .top span:last-child {
-  color: var(--text-muted);
+    color: var(--text-muted);
 }
 
 .track {
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
 }
 
 .track i {
-  display: block;
-  height: 100%;
-  background: var(--text-main);
-  border-radius: var(--radius-pill);
+    display: block;
+    height: 100%;
+    background: var(--text-main);
+    border-radius: var(--radius-pill);
 }
 
 /* Ringkasan pembayaran */
 .pay-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--border-color);
-  font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
 }
 
 .pay-row:last-child {
-  border-bottom: none;
+    border-bottom: none;
 }
 
 .pay-row .lbl {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
 }
 
 .pay-row .dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
 }
 
 .pay-row .dot.ok {
-  color: var(--ok);
+    color: var(--ok);
 }
 
 .pay-row .dot.bad {
-  color: var(--bad);
+    color: var(--bad);
 }
 
 .pay-row .val {
-  font-weight: 500;
+    font-weight: 500;
 }
 
 /* Tabel transaksi */
 .table-wrap {
-  overflow-x: auto;
+    overflow-x: auto;
 }
 
 table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-  min-width: 780px;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 780px;
 }
 
 th,
 td {
-  text-align: left;
-  padding: 0.8rem 0.9rem;
-  border-bottom: 1px solid var(--border-color);
-  vertical-align: top;
+    text-align: left;
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
 }
 
 th {
-  font-weight: 400;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+    font-weight: 400;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 tbody tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.02);
 }
 
 tbody tr:last-child td {
-  border-bottom: none;
+    border-bottom: none;
 }
 
 .cell-tgl {
-  white-space: nowrap;
-  color: var(--text-muted);
-  font-size: 0.8rem;
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-size: 0.8rem;
 }
 
 .cell-nama {
-  font-weight: 500;
+    font-weight: 500;
 }
 
 .cell-nama .sub {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-weight: 400;
-  margin-top: 0.1rem;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 0.1rem;
 }
 
 .cell-items {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
 }
 
 .cell-items span {
-  display: block;
+    display: block;
 }
 
 .cell-total {
-  font-weight: 500;
-  white-space: nowrap;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
 .cell-metode {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.7rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
 }
 
 .badge::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
 }
 
 .badge.lunas {
-  color: var(--ok);
-  border-color: rgba(74, 222, 128, 0.3);
+    color: var(--ok);
+    border-color: rgba(74, 222, 128, 0.3);
 }
 
 .badge.belum {
-  color: var(--bad);
-  border-color: rgba(255, 85, 85, 0.3);
+    color: var(--bad);
+    border-color: rgba(255, 85, 85, 0.3);
 }
 
 .empty {
-  text-align: center;
-  padding: 3.5rem 1rem;
-  color: var(--text-muted);
-  border: 1px dashed var(--border-color);
-  border-radius: var(--radius-lg);
-  font-size: 0.9rem;
+    text-align: center;
+    padding: 3.5rem 1rem;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    font-size: 0.9rem;
 }
 
 .foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
 }
 
 .toast {
-  position: fixed;
-  top: 84px;
-  left: 50%;
-  transform: translate(-50%, -20px);
-  opacity: 0;
-  pointer-events: none;
-  border-radius: var(--radius-md);
-  padding: 0.9rem 1.5rem;
-  font-size: 0.9rem;
-  z-index: 2000;
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
-  text-align: center;
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    opacity: 0;
+    pointer-events: none;
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1.5rem;
+    font-size: 0.9rem;
+    z-index: 2000;
+    transition:
+        opacity 0.3s,
+        transform 0.3s;
+    text-align: center;
 }
 
 .toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .toast strong {
-  color: var(--ok);
-  font-weight: 500;
+    color: var(--ok);
+    font-weight: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
+    * {
+        transition: none !important;
+    }
 }
 
 @media (max-width: 960px) {
-  .nav-links {
-    display: none;
-  }
-  .grid {
-    grid-template-columns: 1fr;
-  }
+    .nav-links {
+        display: none;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 640px) {
-  main {
-    padding-top: 100px;
-  }
-  .stats {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-  .stat {
-    padding: 1rem;
-  }
-  .stat .value {
-    font-size: 1.25rem;
-  }
-  .seg {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    width: 100%;
-  }
-  .seg button {
-    padding: 0.5rem;
-    font-size: 0.8rem;
-  }
-  .card {
-    padding: 1.25rem;
-  }
-  .actions {
-    width: 100%;
-  }
-  .actions > * {
-    flex: 1;
-  }
-  .user-chip span {
-    display: none;
-  }
-  .user-chip {
-    padding: 0.35rem;
-  }
-  .logo small {
-    display: none;
-  }
+    main {
+        padding-top: 100px;
+    }
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+    .stat {
+        padding: 1rem;
+    }
+    .stat .value {
+        font-size: 1.25rem;
+    }
+    .seg {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+    }
+    .seg button {
+        padding: 0.5rem;
+        font-size: 0.8rem;
+    }
+    .card {
+        padding: 1.25rem;
+    }
+    .actions {
+        width: 100%;
+    }
+    .actions > * {
+        flex: 1;
+    }
+    .user-chip span {
+        display: none;
+    }
+    .user-chip {
+        padding: 0.35rem;
+    }
+    .logo small {
+        display: none;
+    }
+}
+
+/* BARU: layar kecil, judul dan tombol turun di bawah pil sidebar */
+@media screen and (max-width: 720px) {
+    body main {
+        padding-top: calc(var(--sb-top) + 65px);
+    }
+    .actions {
+        margin-right: 0;
+    }
 }
 
 /* Print */
 @media print {
-  body {
-    background: #fff;
-    color: #000;
-  }
-  header,
-  .actions,
-  .period-row,
-  .filters,
-  .btn-primary,
-  .btn-outline,
-  .toast {
-    display: none !important;
-  }
-  main {
-    padding: 0;
-    max-width: none;
-  }
-  main::before {
-    display: none !important;
-  }
-  .ios-glass,
-  .card,
-  .stat {
-    background: #fff !important;
-    color: #000 !important;
-    border: 1px solid #ccc !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-  }
-  .stat .value,
-  .stat .label,
-  .stat .note,
-  .card h2,
-  .card h3,
-  .pay-row .val,
-  .rank-row .top,
-  th,
-  td,
-  .cell-nama,
-  .cell-total {
-    color: #000 !important;
-  }
-  .track {
-    background: #eee !important;
-  }
-  .track i {
-    background: #333 !important;
-  }
-  .bar i {
-    background: #999 !important;
-  }
-  .print-head {
-    display: block !important;
-    margin-bottom: 1rem;
-  }
-  .print-head h1 {
-    font-size: 1.5rem;
-    margin-bottom: 0.25rem;
-  }
-  .print-head p {
-    font-size: 0.85rem;
-    color: #555;
-  }
+    body {
+        background: #fff;
+        color: #000;
+    }
+    header,
+    .actions,
+    .period-row,
+    .filters,
+    .btn-primary,
+    .btn-outline,
+    .toast {
+        display: none !important;
+    }
+    main {
+        padding: 0;
+        max-width: none;
+    }
+    /* BARU: batalkan jarak atas 72px dari admin-sidebar.css saat dicetak */
+    body main {
+        padding-top: 0;
+    }
+    main::before {
+        display: none !important;
+    }
+    .ios-glass,
+    .card,
+    .stat {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+    .stat .value,
+    .stat .label,
+    .stat .note,
+    .card h2,
+    .card h3,
+    .pay-row .val,
+    .rank-row .top,
+    th,
+    td,
+    .cell-nama,
+    .cell-total {
+        color: #000 !important;
+    }
+    .track {
+        background: #eee !important;
+    }
+    .track i {
+        background: #333 !important;
+    }
+    .bar i {
+        background: #999 !important;
+    }
+    .print-head {
+        display: block !important;
+        margin-bottom: 1rem;
+    }
+    .print-head h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+    }
+    .print-head p {
+        font-size: 0.85rem;
+        color: #555;
+    }
 }
 
 .print-head {
-  display: none;
+    display: none;
+}
+
+/* BARU: Gabungkan seluruh filter dalam satu wadah pil */
+.filters.filter-combined {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    padding: 0.4rem;
+    margin-bottom: 1.25rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+/* BARU: Sembunyikan scrollbar tanpa menghilangkan fungsi geser */
+.filters.filter-combined::-webkit-scrollbar {
+    display: none;
+}
+
+/* BARU: Tombol tetap satu baris dan tidak mengecil */
+.filters.filter-combined .filter-btn {
+    flex: 0 0 auto;
+    border-color: transparent;
+}
+
+/* BARU: Pemisah vertikal antar kelompok filter */
+.filters.filter-combined .filter-sep {
+    flex: 0 0 1px;
+    width: 1px;
+    height: 24px;
+    margin: 0 0.35rem;
+    background: var(--border-color);
+}
+
+/* BARU: Wadah untuk tiga pil dropdown */
+.filter-dropdowns {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+/* BARU: Posisi setiap dropdown */
+.filter-dropdown {
+    position: relative;
+}
+
+/* BARU: Tombol pil dropdown */
+.filter-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.filter-dropdown-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.filter-dropdown-trigger::marker {
+    content: "";
+}
+
+.filter-dropdown-trigger:hover,
+.filter-dropdown[open] .filter-dropdown-trigger {
+    background: var(--surface-color);
+    border-color: var(--text-main);
+}
+
+/* BARU: Ikon panah dropdown */
+.filter-dropdown-trigger svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+}
+
+.filter-dropdown[open] .filter-dropdown-trigger svg {
+    transform: rotate(180deg);
+}
+
+/* BARU: Panel pilihan dropdown */
+.filter-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 190px;
+    max-width: min(280px, calc(100vw - 40px));
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 0.45rem;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* BARU: Tombol pilihan di dalam dropdown */
+.filter-dropdown-menu .filter-btn {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: transparent;
+    white-space: normal;
+}
+
+.filter-dropdown-menu .filter-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.filter-dropdown-menu .filter-btn[aria-pressed="true"] {
+    color: var(--bg-color);
+    background: var(--text-main);
+    border-color: var(--text-main);
+}
+
+/* BARU: Penyesuaian dropdown untuk layar kecil */
+@media (max-width: 640px) {
+    .filter-dropdowns {
+        gap: 0.5rem;
+    }
+
+    .filter-dropdown-trigger {
+        min-height: 40px;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.8rem;
+    }
+
+    .filter-dropdown-menu {
+        min-width: 180px;
+    }
+}
+
+/* BARU: Wadah untuk tiga pil dropdown */
+.filter-dropdowns {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+/* BARU: Posisi setiap dropdown */
+.filter-dropdown {
+    position: relative;
+}
+
+/* BARU: Tombol pil dropdown */
+.filter-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.filter-dropdown-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.filter-dropdown-trigger::marker {
+    content: "";
+}
+
+.filter-dropdown-trigger:hover,
+.filter-dropdown[open] .filter-dropdown-trigger {
+    background: var(--surface-color);
+    border-color: var(--text-main);
+}
+
+/* BARU: Ikon panah dropdown */
+.filter-dropdown-trigger svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+}
+
+.filter-dropdown[open] .filter-dropdown-trigger svg {
+    transform: rotate(180deg);
+}
+
+/* BARU: Panel pilihan dropdown */
+.filter-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 190px;
+    max-width: min(280px, calc(100vw - 40px));
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 0.45rem;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* BARU: Tombol pilihan di dalam dropdown */
+.filter-dropdown-menu .filter-btn {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: transparent;
+    white-space: normal;
+}
+
+.filter-dropdown-menu .filter-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.filter-dropdown-menu .filter-btn[aria-pressed="true"] {
+    color: var(--bg-color);
+    background: var(--text-main);
+    border-color: var(--text-main);
+}
+
+/* BARU: Penyesuaian dropdown untuk layar kecil */
+@media (max-width: 640px) {
+    .filter-dropdowns {
+        gap: 0.5rem;
+    }
+
+    .filter-dropdown-trigger {
+        min-height: 40px;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.8rem;
+    }
+
+    .filter-dropdown-menu {
+        min-width: 180px;
+    }
 }

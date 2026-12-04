@@ -25,41 +25,19 @@
       />
     </div>
 
-    <div
-      class="filters"
-      id="kategori"
-      role="group"
-      aria-label="Filter kategori"
-    >
-      <button class="filter-btn" aria-pressed="true" data-cat="semua">
-        Semua
-      </button>
-      <button class="filter-btn" aria-pressed="false" data-cat="Jasa">
-        Jasa
-      </button>
-      <button class="filter-btn" aria-pressed="false" data-cat="Raket">
-        Raket
-      </button>
-      <button
-        class="filter-btn"
-        aria-pressed="false"
-        data-cat="Senar & grip"
+    <div class="filters" id="kategori">
+      <label for="filterKategori" class="sr-only">Filter kategori</label>
+      <select
+        id="filterKategori"
+        class="filter-select"
+        aria-label="Filter kategori"
       >
-        Senar & grip
-      </button>
-      <button class="filter-btn" aria-pressed="false" data-cat="Sepatu">
-        Sepatu
-      </button>
-      <button class="filter-btn" aria-pressed="false" data-cat="Pakaian">
-        Pakaian
-      </button>
-      <button
-        class="filter-btn"
-        aria-pressed="false"
-        data-cat="Tas & aksesori"
-      >
-        Tas & aksesori
-      </button>
+        <option value="semua">Semua</option>
+        <option value="Jasa">Jasa</option>
+        @foreach ($kategori as $k)
+          <option value="{{ $k }}">{{ $k }}</option>
+        @endforeach
+      </select>
     </div>
 
     <!-- Daftar produk akan dirender oleh JS di sini -->
@@ -103,6 +81,18 @@
         </button>
       </div>
 
+      <!-- Hanya tampil kalau Bayar langsung -->
+      <div id="metodeField">
+        <div class="seg" role="group" aria-label="Metode bayar">
+          <button type="button" aria-pressed="true" data-metode="tunai">
+            Tunai
+          </button>
+          <button type="button" aria-pressed="false" data-metode="qris">
+            QRIS
+          </button>
+        </div>
+      </div>
+
       <div class="field" id="namaField">
         <label for="nama" id="namaLabel">Nama pelanggan (boleh kosong)</label>
         <input
@@ -139,7 +129,9 @@
 
       <div class="form-error" id="err" role="alert"></div>
 
-      <button type="submit" class="btn-primary">Simpan transaksi</button>
+      <button type="submit" class="btn-primary" id="submitBtn">
+        Simpan transaksi
+      </button>
     </form>
   </aside>
 
@@ -149,6 +141,31 @@
     <button id="openSheet">Lihat keranjang</button>
   </div>
   <div class="backdrop" id="backdrop"></div>
+
+  <!-- Jendela pembayaran QRIS -->
+  <div class="qris-overlay" id="qrisOverlay" hidden>
+    <div
+      class="qris-box ios-glass"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="qrisJudul"
+    >
+      <h2 id="qrisJudul">Pembayaran QRIS</h2>
+      <div class="qris-total" id="qrisTotal"></div>
+      <div class="qris-img" id="qrisImgWrap">
+        <img id="qrisImg" alt="Kode QRIS untuk pembayaran" />
+      </div>
+      <div class="qris-status" id="qrisStatus" role="status" aria-live="polite">
+        Menunggu pembayaran…
+      </div>
+      <div class="qris-timer" id="qrisTimer"></div>
+      <div class="form-error" id="qrisErr" role="alert"></div>
+      <button type="button" class="qris-cancel" id="qrisBatal">
+        Batalkan transaksi
+      </button>
+    </div>
+  </div>
+
   <div class="toast ios-glass" id="toast" role="status" aria-live="polite"></div>
 @endsection
 
@@ -156,6 +173,11 @@
   <!-- Suntikkan data produk dari Laravel ke Javascript -->
   <script>
       window.dbProducts = @json($products);
+      window.dbKasir = {
+          statusUrl:   @json(route('admin.kasir.qris.status', ['sale' => '__ID__'])),
+          batalUrl:    @json(route('admin.kasir.qris.batal', ['sale' => '__ID__'])),
+          bereskanUrl: @json(route('admin.kasir.qris.bereskan')),
+      };
   </script>
   <script src="{{ asset('assets/js/admin-kasir.js') }}"></script>
 @endsection

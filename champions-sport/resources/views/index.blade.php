@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" />
     <title>Champions - Made for the next point</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,10 +19,14 @@
     <header>
       <div class="nav-container ios-glass">
         <!-- Link Logo & Navigasi diperbaiki -->
-        <a href="{{ url('/') }}" class="logo"
-          >Champ<span class="logo-dot"></span>ons</a
-        >
+        <a href="{{ url('/') }}" class="logo logo-image">
+          <img
+            src="{{ asset('assets/img/logo-champions.png') }}"
+            alt="Champions Sports Gowa"
+          />
+        </a>
         <nav class="nav-links">
+          <a href="{{ url('/') }}" aria-current="page">Beranda</a>
           <a href="{{ url('/katalog') }}">Katalog</a>
           <a href="{{ url('/senar') }}">Pasang senar</a>
           <a href="{{ url('/toko-kami') }}">Toko kami</a>
@@ -33,10 +38,27 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </a>
-          <a href="{{ url('/login') }}" class="login-btn">Masuk</a>
+          @auth
+            @php
+              $bolehAdmin = \App\Http\Middleware\EnsureAdmin::bolehMasukAdmin(auth()->user());
+            @endphp
+            <a
+              href="{{ $bolehAdmin ? route('profil') : route('akun') }}"
+              class="login-btn user-name"
+              title="{{ auth()->user()->name }}"
+            >{{ auth()->user()->name }}</a>
+          @else
+            <a href="{{ url('/login') }}" class="login-btn">Masuk</a>
+          @endauth
         </div>
       </div>
     </header>
+
+    @if (session('error'))
+      <div class="flash-alert ios-glass" role="alert">
+        {{ session('error') }}
+      </div>
+    @endif
 
     <section class="hero">
       <div class="hero-image-wrapper">
@@ -121,7 +143,7 @@
 
       <div class="category-grid scroll-group">
         <!-- Link kategori diperbaiki -->
-        <a href="{{ url('/katalog') }}" class="category-card scroll-item">
+        <a href="{{ url('/katalog') }}?kategori={{ urlencode('Raket') }}" class="category-card scroll-item">
           <img
             src="https://images.unsplash.com/photo-1613918431703-aa50889e3be9?q=80&w=800&auto=format&fit=crop"
             alt="Badminton"
@@ -141,7 +163,7 @@
             <p>Rackets, shuttles & store</p>
           </div>
         </a>
-        <a href="{{ url('/katalog') }}" class="category-card scroll-item">
+       <a href="{{ url('/katalog') }}?kategori={{ urlencode('Sepatu') }}" class="category-card scroll-item">
           <img
             src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop"
             alt="Shoes"
@@ -161,7 +183,7 @@
             <p>Made to move</p>
           </div>
         </a>
-        <a href="{{ url('/katalog') }}" class="category-card scroll-item">
+        <a href="{{ url('/katalog') }}?kategori={{ urlencode('Pakaian') }}" class="category-card scroll-item">
           <img
             src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop"
             alt="Apparel"
@@ -181,7 +203,7 @@
             <p>Performance, refined</p>
           </div>
         </a>
-        <a href="{{ url('/katalog') }}" class="category-card scroll-item">
+        <a href="{{ url('/katalog') }}?kategori={{ urlencode('Pakaian') }}" class="category-card scroll-item">
           <img
             src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=800&auto=format&fit=crop"
             alt="Accessories"
@@ -201,7 +223,7 @@
             <p>Grip, bags, essentials</p>
           </div>
         </a>
-        <a href="{{ url('/katalog') }}" class="category-card scroll-item">
+        <a href="{{ url('/katalog') }}?kategori={{ urlencode('Olahraga lainnya') }}" class="category-card scroll-item">
           <img
             src="https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=800&auto=format&fit=crop"
             alt="Other sports"
@@ -240,148 +262,40 @@
         >
       </div>
 
-      <div class="filters scroll-item">
-        <button class="filter-btn active">All gear</button>
-        <button class="filter-btn">Rackets</button>
-        <button class="filter-btn">Footwear</button>
-        <button class="filter-btn">Apparel</button>
-      </div>
-
-      <div class="product-grid scroll-group">
-        <!-- Link produk diperbaiki ke detail-barang -->
-        <a href="{{ url('/detail-barang') }}" class="product-card scroll-item">
-          <div class="product-badge">In Stock</div>
-          <button class="favorite-btn" aria-label="Simpan ke favorit">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
-              ></path>
-            </svg>
-          </button>
-          <div class="product-image">
-            <img
-              src="https://images.unsplash.com/photo-1613918431703-aa50889e3be9?q=80&w=600&auto=format&fit=crop"
-              alt="Racket"
-            />
-          </div>
-          <div class="product-info">
-            <div class="product-category">Badminton Racket</div>
-            <h3 class="product-title">Aero Pro 88</h3>
-            <p class="product-desc">Control. Meet power.</p>
-            <div class="product-bottom">
-              <div class="product-price">Rp 189.000</div>
-              <span class="add-btn">+</span>
+            <div class="product-grid scroll-group">
+        @forelse ($berandaData as $p)
+          @php
+            $st  = $p['stok'] == 0 ? 'habis' : ($p['stok'] <= 3 ? 'sedikit' : '');
+            $lbl = $p['stok'] == 0 ? 'Habis' : ($p['stok'] <= 3 ? 'sisa ' . $p['stok'] : 'Tersedia');
+          @endphp
+          <a href="{{ url('/detail-barang?id=' . $p['id']) }}" class="product-card scroll-item">
+            <div class="product-badge {{ $st === 'habis' ? 'out-of-stock' : '' }}" @if ($st === 'sedikit') style="color: #ffaa00" @endif>
+              {{ $lbl }}
             </div>
-          </div>
-        </a>
-
-        <a href="{{ url('/detail-barang') }}" class="product-card scroll-item">
-          <div class="product-badge" style="color: #ffaa00">
-            Low Stock - 3 left
-          </div>
-          <button class="favorite-btn" aria-label="Simpan ke favorit">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
-              ></path>
-            </svg>
-          </button>
-          <div class="product-image">
-            <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop"
-              alt="Shoes"
-            />
-          </div>
-          <div class="product-info">
-            <div class="product-category">Performance Footwear</div>
-            <h3 class="product-title">Court Flow 01</h3>
-            <p class="product-desc">Light on your feet.</p>
-            <div class="product-bottom">
-              <div class="product-price">Rp 129.000</div>
-              <span class="add-btn">+</span>
+            <div class="product-image">
+              @if ($p['img'])
+                <img src="{{ $p['img'] }}" alt="{{ $p['nama'] }}" loading="lazy" />
+              @else
+                <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:.75rem;">Tanpa foto</div>
+              @endif
             </div>
-          </div>
-        </a>
-
-        <a href="{{ url('/detail-barang') }}" class="product-card scroll-item">
-          <div class="product-badge">In Stock</div>
-          <button class="favorite-btn" aria-label="Simpan ke favorit">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
-              ></path>
-            </svg>
-          </button>
-          <div class="product-image">
-            <img
-              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=600&auto=format&fit=crop"
-              alt="T-shirt"
-            />
-          </div>
-          <div class="product-info">
-            <div class="product-category">Technical Apparel</div>
-            <h3 class="product-title">Motion Essential Tee</h3>
-            <p class="product-desc">Built for every session.</p>
-            <div class="product-bottom">
-              <div class="product-price">Rp 45.000</div>
-              <span class="add-btn">+</span>
+            <div class="product-info">
+              <div class="product-category">{{ $p['kat'] }}</div>
+              <h3 class="product-title">{{ $p['nama'] }}</h3>
+              <p class="product-desc">{{ \Illuminate\Support\Str::limit(strip_tags($p['desc']), 40) }}</p>
+              <div class="product-bottom">
+                <div class="product-price">Rp {{ number_format($p['harga'], 0, ',', '.') }}</div>
+                @if ($p['stok'] == 0)
+                  <span class="notify-btn">Tanya stok</span>
+                @else
+                  <span class="add-btn">+</span>
+                @endif
+              </div>
             </div>
-          </div>
-        </a>
-
-        <a href="{{ url('/detail-barang') }}" class="product-card scroll-item">
-          <div class="product-badge out-of-stock">Out of Stock</div>
-          <button class="favorite-btn" aria-label="Simpan ke favorit">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
-              ></path>
-            </svg>
-          </button>
-          <div class="product-image">
-            <img
-              src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=600&auto=format&fit=crop"
-              alt="Shuttlecock"
-            />
-          </div>
-          <div class="product-info">
-            <div class="product-category">Tournament Shuttlecocks</div>
-            <h3 class="product-title">Feather Pro 12</h3>
-            <p class="product-desc">Consistency in flight.</p>
-            <div class="product-bottom">
-              <div class="product-price">Rp 32.000</div>
-              <span class="notify-btn">Notify me</span>
-            </div>
-          </div>
-        </a>
+          </a>
+        @empty
+          <p style="color: var(--text-muted)">Belum ada produk yang ditampilkan.</p>
+        @endforelse
       </div>
     </section>
 
@@ -525,7 +439,7 @@
         <div class="footer-col">
           <h4>Let's talk</h4>
           <p>hello@championsports.example</p>
-          <p>+62 8xx xxxx xxxx</p>
+          <p>+62 8523 4563 196</p>
           <p>
             Jl. H. Agus Salim No.16, Bonto Bontoa, Somba Opu, Kabupaten Gowa
           </p>
@@ -533,9 +447,16 @@
       </div>
 
       <div class="footer-bottom">
-        <div class="logo" style="font-size: 1.5rem">
-          Champ<span class="logo-dot"></span>ons
-        </div>
+        <a
+          href="{{ url('/') }}"
+          class="logo logo-image logo-footer"
+          aria-label="Champions Sports Gowa"
+        >
+          <img
+            src="{{ asset('assets/img/logo-champions.png') }}"
+            alt="Champions Sports Gowa"
+          />
+        </a>
         <div style="font-size: 0.8rem">
           © 2026 Champions Sports. All rights reserved.
         </div>

@@ -5,7 +5,8 @@
 @section('content')
 <link rel="stylesheet" href="{{ asset('assets/css/admin-produk.css') }}" />
 
-<main>
+<!-- BERUBAH: dulu <main> (bersarang di dalam <main> layout), sekarang <div> -->
+<div>
   <div class="page-head">
     <div>
       <h1>Produk</h1>
@@ -17,20 +18,29 @@
     <button class="btn-primary" id="addBtn">Tambah produk</button>
   </div>
 
-  <div class="search">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="11" cy="11" r="8"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </svg>
-    <label for="cari" class="sr-only">Cari produk</label>
-    <input type="search" id="cari" placeholder="Cari produk" autocomplete="off" />
-  </div>
-
-  <div class="filters" id="kategori" role="group" aria-label="Filter kategori"></div>
-  <div class="filters second" id="stokFilter" role="group" aria-label="Filter stok">
-    <button class="filter-btn" aria-pressed="true" data-stok="semua">Semua stok</button>
-    <button class="filter-btn" aria-pressed="false" data-stok="menipis" id="fMenipis">Stok menipis</button>
-    <button class="filter-btn" aria-pressed="false" data-stok="habis" id="fHabis">Habis</button>
+    <div class="search-row">
+    <select
+      id="filterKategori"
+      class="filter-select"
+      aria-label="Filter kategori"
+    ></select>
+    <select
+      id="filterStok"
+      class="filter-select"
+      aria-label="Filter stok"
+    >
+      <option value="semua">Semua stok</option>
+      <option value="menipis" id="fMenipis">Stok menipis</option>
+      <option value="habis" id="fHabis">Habis</option>
+    </select>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <label for="cari" class="sr-only">Cari produk</label>
+      <input type="search" id="cari" placeholder="Cari produk" autocomplete="off" />
+    </div>
   </div>
 
   <div class="count" id="jumlah" role="status" aria-live="polite"></div>
@@ -41,7 +51,7 @@
     </div>
     <div id="rows" class="list"></div>
   </div>
-</main>
+</div>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <form id="form" novalidate>
@@ -68,8 +78,8 @@
         <input type="text" id="fNama" placeholder="Contoh: Aero Pro 88" autocomplete="off" />
       </div>
 
-      <div class="grid2">
-        <div class="field">
+      <div class="grid2" id="rowKatHarga">
+        <div class="field" id="fieldKat">
           <label for="fKat">Kategori</label>
           <select id="fKat"></select>
         </div>

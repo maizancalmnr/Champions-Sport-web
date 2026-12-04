@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" />
     <title>Pasang Senar - Champions Sports Gowa</title>
     <meta
       name="description"
@@ -22,10 +24,14 @@
     <header>
       <div class="nav-container ios-glass">
         <!-- Link Logo & Navigasi diperbaiki -->
-        <a href="{{ url('/') }}" class="logo"
-          >Champ<span class="logo-dot"></span>ons</a
-        >
+        <a href="{{ url('/') }}" class="logo logo-image">
+          <img
+            src="{{ asset('assets/img/logo-champions.png') }}"
+            alt="Champions Sports Gowa"
+          />
+        </a>
         <nav class="nav-links" aria-label="Navigasi utama">
+          <a href="{{ url('/') }}">Beranda</a>
           <a href="{{ url('/katalog') }}">Katalog</a>
           <a href="{{ url('/senar') }}" aria-current="page">Pasang senar</a>
           <a href="{{ url('/toko-kami') }}">Toko kami</a>
@@ -37,7 +43,18 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </a>
-          <a href="{{ url('/login') }}" class="login-btn">Masuk</a>
+          @auth
+            @php
+              $bolehAdmin = \App\Http\Middleware\EnsureAdmin::bolehMasukAdmin(auth()->user());
+            @endphp
+            <a
+              href="{{ $bolehAdmin ? route('profil') : route('akun') }}"
+              class="login-btn user-name"
+              title="{{ auth()->user()->name }}"
+            >{{ auth()->user()->name }}</a>
+          @else
+            <a href="{{ url('/login') }}" class="login-btn">Masuk</a>
+          @endauth
         </div>
       </div>
     </header>
@@ -61,7 +78,7 @@
             </p>
             <div class="hero-actions">
               <a
-                href="https://wa.me/628xxxxxxxxxx?text=Halo%2C%20saya%20mau%20pasang%20senar"
+                href="https://wa.me/6285234563169?text=Halo%2C%20saya%20mau%20pasang%20senar"
                 class="btn-primary"
               >
                 Booking lewat WhatsApp
@@ -70,7 +87,7 @@
                   <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
               </a>
-              <a href="#harga" class="btn-outline">Lihat harga senar</a>
+              <a href="#tarikan" class="btn-outline">Lihat pilihan tarikan</a>
             </div>
           </div>
         </div>
@@ -81,7 +98,7 @@
         style="
           padding-bottom: 80px;
           border-bottom: 1px solid var(--border-color);
-          margin-bottom: 20px;
+          margin-bottom: 0;
         "
       >
         <div class="info-strip">
@@ -108,94 +125,81 @@
         </div>
       </section>
 
-      <section class="block" id="harga">
+      <section class="block" id="cek-pesanan">
         <div class="container">
           <div class="section-header">
-            <div class="section-tag">01 / Pilihan senar</div>
-            <h2>Senar yang kami stok.</h2>
+            <div class="section-tag">01 / Cek pesanan</div>
+            <h2>Cek status pesanan senar Anda</h2>
             <p>
-              Harga sudah termasuk jasa pasang. Senar lain bisa dipesan khusus —
-              tanya dulu lewat WhatsApp.
+              Masukkan nomor HP yang dipakai saat menitip raket. Status di sini
+              mengikuti catatan terbaru dari toko.
             </p>
           </div>
-          <div class="strings-grid">
-            <div class="string-card">
-              <div class="nama">Yonex BG 65</div>
-              <div class="desc">
-                Tahan lama, cocok untuk pemakaian harian. Pantulan stabil.
-              </div>
-              <div class="meta">
-                <div>
-                  <div class="tipe">Kontrol</div>
-                  <div class="harga">Rp 145.000</div>
+
+          <div class="cek-card ios-glass">
+            @auth
+              <form
+                id="formCekSenar"
+                class="cek-form"
+                action="{{ route('senar.cek') }}"
+                method="post"
+                data-login-url="{{ route('senar.masuk') }}"
+                novalidate
+              >
+                @csrf
+                <label for="cekHp">Nomor HP</label>
+                <div class="cek-row">
+                  <input
+                    type="tel"
+                    id="cekHp"
+                    name="hp"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    maxlength="20"
+                    placeholder="08xxxxxxxxxx"
+                    value="{{ auth()->user()->phone ?? '' }}"
+                    required
+                  />
+                  <button type="submit" class="btn-primary cek-submit" id="cekTombol">
+                    Cek pesanan
+                  </button>
                 </div>
-              </div>
-            </div>
-            <div class="string-card">
-              <div class="nama">Yonex BG 66 Ultimax</div>
-              <div class="desc">
-                Repulsi tinggi, suara khas saat smash. Favorit pemain serang.
-              </div>
-              <div class="meta">
-                <div>
-                  <div class="tipe">Power</div>
-                  <div class="harga">Rp 165.000</div>
+                <p class="cek-hint">
+                  Bisa pakai format 0812…, +62812…, atau 62812….
+                </p>
+                <div class="cek-aksi">
+                  <button type="button" class="btn-outline cek-ulang" id="cekUlang" hidden>
+                    Cek ulang
+                  </button>
                 </div>
-              </div>
-            </div>
-            <div class="string-card">
-              <div class="nama">Yonex BG 80</div>
-              <div class="desc">
-                Kombinasi kontrol dan tenaga. Sensasi tegas saat memukul.
-              </div>
-              <div class="meta">
-                <div>
-                  <div class="tipe">All-round</div>
-                  <div class="harga">Rp 175.000</div>
+              </form>
+            @else
+              <div class="cek-guest">
+                <label for="cekHpGuest">Nomor HP</label>
+                <div class="cek-row">
+                  <input
+                    type="tel"
+                    id="cekHpGuest"
+                    inputmode="numeric"
+                    placeholder="Login dulu untuk mengisi nomor"
+                    disabled
+                  />
+                  <a href="{{ route('senar.masuk') }}" class="btn-primary cek-submit">
+                    Login untuk mengecek
+                  </a>
                 </div>
+                <p class="cek-hint">
+                  Masuk dulu supaya status pesananmu bisa ditampilkan.
+                </p>
               </div>
-            </div>
-            <div class="string-card">
-              <div class="nama">Li-Ning No.1</div>
-              <div class="desc">
-                Elastis, nyaman untuk rally panjang. Cocok pemain bertahan.
-              </div>
-              <div class="meta">
-                <div>
-                  <div class="tipe">Kontrol</div>
-                  <div class="harga">Rp 155.000</div>
-                </div>
-              </div>
-            </div>
-            <div class="string-card">
-              <div class="nama">Yonex BG 65 Ti</div>
-              <div class="desc">
-                Lebih kuat dari BG 65 standar. Tahan tarikan tinggi.
-              </div>
-              <div class="meta">
-                <div>
-                  <div class="tipe">Daya tahan</div>
-                  <div class="harga">Rp 155.000</div>
-                </div>
-              </div>
-            </div>
-            <div class="string-card">
-              <div class="nama">Senar sendiri</div>
-              <div class="desc">
-                Bawa senar sendiri, kami hanya memasang. Jasa tetap Rp 30.000.
-              </div>
-              <div class="meta">
-                <div>
-                  <div class="tipe">Jasa pasang</div>
-                  <div class="harga">Rp 30.000</div>
-                </div>
-              </div>
-            </div>
+            @endauth
+
+            <div id="cekHasil" class="cek-hasil" aria-live="polite"></div>
           </div>
         </div>
       </section>
 
-      <section class="block">
+      <section class="block" id="tarikan">
         <div class="container">
           <div class="section-header">
             <div class="section-tag">02 / Tarikan</div>
@@ -291,7 +295,7 @@
             </p>
             <div class="hero-actions">
               <a
-                href="https://wa.me/628xxxxxxxxxx?text=Halo%2C%20saya%20mau%20pasang%20senar"
+                href="https://wa.me/6285234563169?text=Halo%2C%20saya%20mau%20pasang%20senar"
                 class="btn-primary"
               >
                 Chat WhatsApp
@@ -335,9 +339,16 @@
     <footer>
       <div class="container">
         <div class="footer-bottom">
-          <div class="logo" style="font-size: 1.5rem; color: var(--text-main)">
-            Champ<span class="logo-dot"></span>ons
-          </div>
+          <a
+            href="{{ url('/') }}"
+            class="logo logo-image logo-footer"
+            aria-label="Champions Sports Gowa"
+          >
+            <img
+              src="{{ asset('assets/img/logo-champions.png') }}"
+              alt="Champions Sports Gowa"
+            />
+          </a>
           <address>
             Champions Sports Gowa, Jl. H. Agus Salim No.16, Somba Opu
           </address>
@@ -352,5 +363,6 @@
 
     <!-- Link JS diperbaiki -->
     <script src="{{ asset('assets/js/senar.js') }}"></script>
+    <script src="{{ asset('assets/js/senar-cek.js') }}"></script>
   </body>
 </html>

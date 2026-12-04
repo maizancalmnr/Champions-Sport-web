@@ -6,6 +6,29 @@
       'keluarga' => 'Keluarga',
       default => 'Akun',
   };
+
+  $isStaff = in_array($authUser->role ?? '', ['admin', 'keluarga'], true);
+
+  // Daftar menu: [label, pola route, url]
+  // Pembeli hanya melihat profilnya, bukan menu operasional toko.
+  $menu = $isStaff ? [
+      ['Kasir', 'admin/kasir', '/admin/kasir'],
+      ['Dashboard', 'admin/dashboard', '/admin/dashboard'],
+      ['Pesanan senar', 'admin/pesanan-senar', '/admin/pesanan-senar'],
+      ['Produk', 'admin/produk', '/admin/produk'],
+      ['Stok masuk', 'admin/stok', '/admin/stok'],
+      ['Laporan', 'admin/laporan-penjualan', '/admin/laporan-penjualan'],
+      ['Piutang', 'admin/piutang', '/admin/piutang'],
+  ] : [];
+
+  // Nama halaman yang sedang dibuka (ditulis di tombol sidebar)
+  $halamanAktif = request()->is('admin/profil*') ? 'Profil' : 'Menu';
+  foreach ($menu as $m) {
+      if (request()->is($m[1] . '*')) {
+          $halamanAktif = $m[0];
+          break;
+      }
+  }
 @endphp
 <!doctype html>
 <html lang="id">
@@ -22,34 +45,111 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="{{ asset('assets/css/base.css') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/css/admin-sidebar.css') }}" />
     <!-- Yield untuk CSS tambahan per halaman -->
     @yield('css')
   </head>
   <body>
-    <header>
-      <div class="nav-container ios-glass">
-        <a href="{{ url('/admin/dashboard') }}" class="logo"
-          >Champ<span class="logo-dot"></span>ons<small>Admin</small></a
+    <!-- Tombol pembuka sidebar -->
+    <button
+      type="button"
+      class="sb-toggle ios-glass"
+      id="sbToggle"
+      aria-expanded="false"
+      aria-controls="sbPanel"
+      aria-label="Buka menu admin"
+    >
+      <span>{{ $halamanAktif }}</span>
+      <span class="sb-toggle-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </span>
+    </button>
+
+    <div class="sb-backdrop" id="sbBackdrop"></div>
+
+    <!-- Sidebar kaca -->
+    <aside
+      class="sb-panel ios-glass"
+      id="sbPanel"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu admin"
+    >
+      <div class="sb-head">
+        <a href="{{ url('/admin/dashboard') }}" class="sb-logo"
+          >Champ<span class="sb-logo-dot"></span>ons<small>{{ $isStaff ? 'Admin' : 'Akun' }}</small></a
         >
-        <nav class="nav-links" aria-label="Menu admin">
-          <a href="{{ url('/admin/kasir') }}" @if(request()->is('admin/kasir*')) aria-current="page" @endif>Kasir</a>
-          <a href="{{ url('/admin/dashboard') }}" @if(request()->is('admin/dashboard*')) aria-current="page" @endif>Dashboard</a>
-          <a href="{{ url('/admin/pesanan-senar') }}" @if(request()->is('admin/pesanan-senar*')) aria-current="page" @endif>Pesanan senar</a>
-          <a href="{{ url('/admin/produk') }}" @if(request()->is('admin/produk*')) aria-current="page" @endif>Produk</a>
-          <a href="{{ url('/admin/stok') }}" @if(request()->is('admin/stok*')) aria-current="page" @endif>Stok masuk</a>
-          <a href="{{ url('/admin/laporan-penjualan') }}" @if(request()->is('admin/laporan-penjualan*')) aria-current="page" @endif>Laporan</a>
-          <a href="{{ url('/admin/piutang') }}" @if(request()->is('admin/piutang*')) aria-current="page" @endif>Piutang</a>
-        </nav>
-        <a href="{{ url('/admin/profil') }}" class="user-chip" aria-label="Profil akun" @if(request()->is('admin/profil*')) aria-current="page" @endif
-          ><span class="avatar">{{ $navInisial }}</span><span>{{ $navRole }}</span></a
+        <button type="button" class="sb-close" id="sbClose">Tutup</button>
+      </div>
+
+      <nav class="sb-nav" aria-label="Menu admin">
+        @foreach ($menu as $m)
+          <a
+            href="{{ url($m[2]) }}"
+            class="sb-link"
+            @if(request()->is($m[1] . '*')) aria-current="page" @endif
+            >{{ $m[0] }}</a
+          >
+        @endforeach
+      </nav>
+
+      <div class="sb-foot">
+        <a
+          href="{{ url('/admin/profil') }}"
+          class="sb-user"
+          aria-label="Profil akun"
+          @if(request()->is('admin/profil*')) aria-current="page" @endif
+          ><span class="sb-avatar">{{ $navInisial }}</span
+          ><span>{{ $navRole }}</span></a
         >
       </div>
-    </header>
+    </aside>
 
     <main>
       <!-- Tempat konten halaman akan dimuat -->
       @yield('content')
     </main>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("sbToggle");
+        var panel = document.getElementById("sbPanel");
+        var back = document.getElementById("sbBackdrop");
+        var closeBtn = document.getElementById("sbClose");
+
+        function buka() {
+          panel.classList.add("open");
+          back.classList.add("show");
+          document.body.classList.add("sb-lock");
+          btn.setAttribute("aria-expanded", "true");
+          setTimeout(function () {
+            closeBtn.focus();
+          }, 50);
+        }
+
+        function tutup() {
+          if (!panel.classList.contains("open")) return;
+          panel.classList.remove("open");
+          back.classList.remove("show");
+          document.body.classList.remove("sb-lock");
+          btn.setAttribute("aria-expanded", "false");
+          btn.focus();
+        }
+
+        btn.addEventListener("click", function () {
+          panel.classList.contains("open") ? tutup() : buka();
+        });
+        closeBtn.addEventListener("click", tutup);
+        back.addEventListener("click", tutup);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") tutup();
+        });
+      })();
+    </script>
 
     <!-- Yield untuk JS tambahan per halaman -->
     @yield('js')

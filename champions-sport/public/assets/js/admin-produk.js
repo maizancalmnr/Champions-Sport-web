@@ -1,6 +1,9 @@
 // Data produk dan kategori datang dari database lewat Blade (window.dbProducts, window.dbKategori).
 // jenis: barang | paket | jasa. Barang tanpa variasi memakai satu varian bernama "Standar".
 // Isi paket (komp) mengacu ke id VARIASI barang: { id: idVariasi, qty }.
+// Jasa tidak punya kategori (kat = "").
+// Form Tambah produk hanya menawarkan Barang dan Jasa, dan tanpa opsi variasi.
+// Produk lama yang sudah berupa paket atau punya variasi tetap bisa diubah.
 const KATEGORI = window.dbKategori || [];
 let PRODUCTS = window.dbProducts || [];
 
@@ -86,17 +89,20 @@ const statusLabel = {
 const jenisLabel = { barang: "", paket: "Paket", jasa: "Jasa" };
 
 function renderFilters() {
-    const dipakai = ["semua"].concat(KATEGORI);
-    $("kategori").innerHTML = dipakai
+    // Tambah opsi "Jasa" (produk jasa punya kat = "" sehingga tidak bisa
+    // difilter lewat kategori biasa; dicocokkan lewat jenis produk).
+    const dipakai = ["semua", "Jasa"].concat(KATEGORI);
+    const selKategori = $("filterKategori");
+    selKategori.innerHTML = dipakai
         .map(
             (k) =>
-                '<button class="filter-btn" aria-pressed="' +
-                (state.cat === k) +
-                '" data-cat="' +
+                '<option value="' +
                 esc(k) +
-                '">' +
+                '"' +
+                (state.cat === k ? " selected" : "") +
+                ">" +
                 (k === "semua" ? "Semua kategori" : esc(k)) +
-                "</button>",
+                "</option>",
         )
         .join("");
     $("fKat").innerHTML = KATEGORI.map(
@@ -111,7 +117,11 @@ function renderList() {
     $("fHabis").textContent = "Habis (" + habis + ")";
 
     const list = PRODUCTS.filter((p) => {
-        if (state.cat !== "semua" && p.kat !== state.cat) return false;
+        if (state.cat === "Jasa") {
+            if (p.jenis !== "jasa") return false;
+        } else if (state.cat !== "semua" && p.kat !== state.cat) {
+            return false;
+        }
         if (state.stok !== "semua" && statusOf(p) !== state.stok) return false;
         return (
             !state.cari ||
@@ -138,6 +148,8 @@ function renderList() {
                 sub = (p.komp || []).length + " barang dalam paket";
             if (!p.tampil)
                 sub += (sub ? " · " : "") + "Tidak tampil di katalog";
+            // Jasa tidak punya kategori, tampilkan "Jasa" di kolom kategori
+            const katTampil = p.kat || (p.jenis === "jasa" ? "Jasa" : "-");
             return (
                 '<article class="row' +
                 (p.tampil ? "" : " nonaktif") +
@@ -151,7 +163,7 @@ function renderList() {
                 (sub ? '<div class="sub">' + sub + "</div>" : "") +
                 "</div>" +
                 '<div class="cell c-kat">' +
-                esc(p.kat) +
+                esc(katTampil) +
                 "</div>" +
                 '<div class="cell c-harga">' +
                 rupiah(p.harga) +
@@ -181,12 +193,31 @@ function setJenis(j) {
     $("secBarang").hidden = j !== "barang";
     $("secPaket").hidden = j !== "paket";
     $("fotoField").hidden = j === "jasa";
+    // Jasa tidak punya kategori: sembunyikan kolom Kategori, Harga label jadi satu baris penuh
+    $("fieldKat").style.display = j === "jasa" ? "none" : "";
+    $("rowKatHarga").style.gridTemplateColumns = j === "jasa" ? "1fr" : "";
     $("jenisHint").textContent = {
         barang: "Barang fisik dengan stok sendiri.",
         paket: "Gabungan beberapa barang. Menjual paket otomatis mengurangi stok barang di dalamnya.",
-        jasa: "Layanan seperti pasang senar. Tidak punya stok.",
+        jasa: "Layanan seperti pasang senar. Tidak punya stok dan tidak punya kategori.",
     }[j];
     if (j === "paket") renderKomp();
+}
+
+// BARU: opsi "Paket" dan "Punya variasi" tidak ditawarkan lagi di form.
+// - Tambah produk: pilihan jenis hanya Barang dan Jasa.
+// - Ubah produk: hanya jenis produk itu sendiri yang tampil (jenis memang terkunci).
+// - Centang "Punya variasi" selalu disembunyikan. Barang lama yang sudah punya
+//   variasi tetap menampilkan kotak Variasi (lewat syncVarianBox), jadi datanya
+//   tetap terlihat.
+function aturOpsiForm(p) {
+    const tampil = p ? [p.jenis] : ["barang", "jasa"];
+    document.querySelectorAll("#jenisSeg [data-jenis]").forEach((b) => {
+        b.hidden = !tampil.includes(b.dataset.jenis);
+    });
+    $("jenisSeg").style.gridTemplateColumns =
+        "repeat(" + tampil.length + ", 1fr)";
+    $("fPunyaVarian").closest("label").hidden = true;
 }
 
 function renderVarian() {
@@ -296,7 +327,8 @@ function openForm(id) {
     $("deleteBtn").disabled = false;
 
     $("fNama").value = p ? p.nama : "";
-    $("fKat").value = p ? p.kat : KATEGORI[0];
+    // Jasa tidak punya kategori, jadi pilihan jatuh ke kategori pertama (kolomnya disembunyikan)
+    $("fKat").value = p && p.kat ? p.kat : KATEGORI[0];
     $("fHarga").value = p ? p.harga.toLocaleString("id-ID") : "";
     $("fMin").value = p ? p.min : 3;
     $("fDesc").value = p ? p.desc : "";
@@ -336,6 +368,7 @@ function openForm(id) {
         state.draftKomp = p.komp.map((k) => ({ ...k }));
     if (!p) state.draftKomp = [{ id: null, qty: 1 }];
 
+    aturOpsiForm(p); // BARU
     syncVarianBox();
     setJenis(p ? p.jenis : "barang");
     $("dlg").showModal();
@@ -390,7 +423,7 @@ function save(e) {
         id: edit ? edit.id : null, // id produk baru dibuat oleh database
         jenis,
         nama,
-        kat: $("fKat").value,
+        kat: jenis === "jasa" ? "" : $("fKat").value, // jasa tanpa kategori
         harga,
         min: 0,
         tampil: $("fTampil").checked,
@@ -553,21 +586,13 @@ function hapus() {
 }
 
 // ---- Event ----
-$("kategori").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-cat]");
-    if (!b) return;
-    state.cat = b.dataset.cat;
-    renderFilters();
+$("filterKategori").addEventListener("change", (e) => {
+    state.cat = e.target.value;
     renderList();
 });
 
-$("stokFilter").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-stok]");
-    if (!b) return;
-    state.stok = b.dataset.stok;
-    document
-        .querySelectorAll("[data-stok]")
-        .forEach((x) => x.setAttribute("aria-pressed", x === b));
+$("filterStok").addEventListener("change", (e) => {
+    state.stok = e.target.value;
     renderList();
 });
 

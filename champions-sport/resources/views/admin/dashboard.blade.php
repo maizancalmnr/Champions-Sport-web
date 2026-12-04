@@ -53,7 +53,7 @@
 
       <section class="card ios-glass" aria-labelledby="topTitle">
         <div class="card-head">
-          <h2 id="topTitle">Barang terlaris</h2>
+          <h2 id="topTitle">Barang / Jasa terlaris</h2>
           <span class="sub" id="topPeriode" style="font-size: 0.82rem; color: var(--text-muted)"></span>
         </div>
         <div class="rank" id="rank"></div>

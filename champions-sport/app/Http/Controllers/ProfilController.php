@@ -12,7 +12,7 @@ class ProfilController extends Controller
         $user = $request->user();
 
         $roleLabel = match ($user->role) {
-            'admin' => 'Pemilik',
+            'admin' => 'Admin',
             'keluarga' => 'Keluarga',
             default => 'Akun',
         };
@@ -27,9 +27,12 @@ class ProfilController extends Controller
     {
         $user = $request->user();
 
-        // Rapikan nomor HP: buang spasi dan tanda minus sebelum divalidasi
+        // Rapikan nomor HP: buang spasi dan tanda minus sebelum divalidasi.
+        // Nilai array (hp[]) dibiarkan apa adanya supaya ditolak validasi,
+        // bukan memicu "Array to string conversion".
+        $hp = $request->input('hp');
         $request->merge([
-            'hp' => preg_replace('/[\s-]/', '', (string) $request->input('hp', '')),
+            'hp' => is_string($hp) ? preg_replace('/[\s-]/', '', $hp) : $hp,
         ]);
 
         $v = $request->validate([

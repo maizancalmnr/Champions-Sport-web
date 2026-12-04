@@ -42,8 +42,10 @@ class LaporanPenjualanController extends Controller
             ], 422);
         }
 
-        // productWithTrashed: produk yang sudah dihapus tetap terbaca di laporan lama
+        // productWithTrashed: produk yang sudah dihapus tetap terbaca di laporan lama.
+        // payment_status = paid: QRIS yang masih menunggu, kedaluwarsa, atau dibatalkan tidak dihitung.
         $sales = Sale::with(['items.productVariant.productWithTrashed.category', 'debt'])
+            ->where('payment_status', 'paid')
             ->whereBetween('created_at', [$from, $to])
             ->orderBy('created_at')
             ->get();

@@ -1,0 +1,158 @@
+/*
+  akun.css
+  Halaman akun pembeli. Melengkapi base.css dan admin-profil.css
+  (kartu, field, tombol, dan efek kaca yang sama).
+*/
+
+/* Header mengikuti gaya halaman publik */
+.nav-container {
+  max-width: 1200px;
+  width: auto;
+  padding: 0.75rem 1.5rem;
+}
+
+.nav-links {
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.nav-links a {
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  transition:
+    background 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  opacity: 1;
+}
+
+.nav-links a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.15);
+  border-bottom: none;
+  opacity: 1;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-actions > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.nav-actions svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* admin-profil.css memakai variabel sidebar admin; di halaman publik
+   padding atas diisi manual supaya konten tidak tertutup header. */
+body main {
+  padding-top: 110px;
+  padding-bottom: 60px;
+}
+
+.page-head {
+  margin-bottom: 1.25rem;
+}
+
+.akun-card {
+  max-width: 620px;
+}
+
+.avatar-img {
+  object-fit: cover;
+}
+
+.akun-actions {
+  justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    width: 90%;
+  }
+}
+
+@media (max-width: 720px) {
+  body main {
+    padding-top: 100px;
+  }
+}
+
+@media (max-width: 640px) {
+  .akun-card {
+    padding: 1.1rem;
+  }
+  .akun-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .akun-actions .btn-primary,
+  .akun-actions .btn-ghost {
+    width: 100%;
+  }
+}
+
+/* BARU: footer ringkas halaman akun */
+footer {
+  padding: 40px 0 30px;
+  border-top: 1px solid var(--border-color);
+  margin-top: 40px;
+}
+
+/* Padding horizontal dipindah ke sini supaya tepi konten footer
+   sejajar dengan konten main (yang juga memakai 5%). */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 5%;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-bottom address {
+  font-style: normal;
+}
+
+.legal-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

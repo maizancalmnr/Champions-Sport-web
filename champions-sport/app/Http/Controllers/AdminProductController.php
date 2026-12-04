@@ -68,6 +68,15 @@ class AdminProductController extends Controller
      * ------------------------------------------------------------- */
     public function destroy(Product $product): JsonResponse
     {
+        // Produk jasa "Pasang Senar" dipakai halaman Pesanan Senar (lihat
+        // PesananSenarController::VARIAN_JASA_SENAR). Kalau dihapus, pembayaran
+        // pesanan senar tidak bisa dicatat lagi, jadi hapusnya ditolak.
+        if ($product->variants()->whereKey(14)->exists()) {
+            $this->tolak(
+                'Produk "Pasang Senar" dipakai halaman Pesanan Senar dan tidak bisa dihapus.'
+            );
+        }
+
         if ($product->type === 'barang') {
             $variantIds = $product->variants()->pluck('id');
 
@@ -82,13 +91,13 @@ class AdminProductController extends Controller
 
             if ($namaPaket->isNotEmpty()) {
                 $this->tolak(
-                    'Barang ini masih jadi isi paket: ' . $namaPaket->implode(', ')
-                    . '. Ubah atau hapus paketnya dulu.'
+                    'Barang ini masih jadi isi paket: '.$namaPaket->implode(', ')
+                    .'. Ubah atau hapus paketnya dulu.'
                 );
             }
         }
 
-        $id   = $product->id;
+        $id = $product->id;
         $nama = $product->name;
 
         DB::transaction(function () use ($product) {
@@ -96,8 +105,8 @@ class AdminProductController extends Controller
         });
 
         return response()->json([
-            'message' => 'Produk "' . $nama . '" dihapus.',
-            'id'      => $id,
+            'message' => 'Produk "'.$nama.'" dihapus.',
+            'id' => $id,
         ]);
     }
 
@@ -111,15 +120,15 @@ class AdminProductController extends Controller
         $p->loadMissing(['category', 'variants']);
 
         $row = [
-            'id'     => $p->id,
-            'jenis'  => $p->type,
-            'nama'   => $p->name,
-            'kat'    => optional($p->category)->name ?? '',
-            'harga'  => (int) round((float) $p->base_price),
-            'min'    => (int) $p->min_stock,
+            'id' => $p->id,
+            'jenis' => $p->type,
+            'nama' => $p->name,
+            'kat' => optional($p->category)->name ?? '',
+            'harga' => (int) round((float) $p->base_price),
+            'min' => (int) $p->min_stock,
             'tampil' => (bool) $p->is_visible,
-            'desc'   => $p->description ?? '',
-            'foto'   => $p->image_path ? asset('storage/' . $p->image_path) : null,
+            'desc' => $p->description ?? '',
+            'foto' => $p->image_path ? asset('storage/'.$p->image_path) : null,
             'varian' => [],
         ];
 
@@ -127,7 +136,7 @@ class AdminProductController extends Controller
             $row['varian'] = $p->variants
                 ->sortBy('id')
                 ->map(fn ($v) => [
-                    'id'   => $v->id,
+                    'id' => $v->id,
                     'nama' => $v->name,
                     'stok' => (int) $v->stock,
                 ])
@@ -143,7 +152,7 @@ class AdminProductController extends Controller
             // id di sini = id VARIASI barang
             $row['komp'] = $items
                 ->map(fn ($i) => [
-                    'id'  => (int) $i->variant_id,
+                    'id' => (int) $i->variant_id,
                     'qty' => (int) $i->quantity,
                 ])
                 ->values()
@@ -156,30 +165,39 @@ class AdminProductController extends Controller
     /** Baca dan validasi data JSON dari form. Gagal -> respons 422 berisi 'message'. */
     private function payload(Request $request, ?Product $product = null): array
     {
-        $d = json_decode((string) $request->input('data'), true);
-        if (!is_array($d)) {
+        $raw = $request->input('data');
+        // Nilai array/objek (mis. data[]=x) bukan JSON yang valid; tolak sebelum
+        // json_decode supaya tidak memicu "Array to string conversion".
+        $d = is_string($raw) ? json_decode($raw, true) : null;
+        if (! is_array($d)) {
             $this->tolak('Data produk tidak terbaca.');
         }
 
         $v = Validator::make($d, [
-            'jenis'         => ['required', Rule::in(['barang', 'paket', 'jasa'])],
-            'nama'          => ['required', 'string', 'max:255'],
-            'kat'           => ['required', 'string'],
-            'harga'         => ['required', 'integer', 'min:1'],
-            'min'           => ['nullable', 'integer', 'min:0'],
-            'tampil'        => ['nullable', 'boolean'],
-            'desc'          => ['nullable', 'string', 'max:2000'],
-            'varian'        => ['nullable', 'array'],
-            'varian.*.id'   => ['nullable', 'integer'],
+            'jenis' => ['required', Rule::in(['barang', 'paket', 'jasa'])],
+            'nama' => ['required', 'string', 'max:255'],
+            // BERUBAH: kategori wajib hanya untuk barang dan paket, jasa tanpa kategori
+            'kat' => [
+                Rule::requiredIf(fn () => ($d['jenis'] ?? null) !== 'jasa'),
+                'nullable',
+                'string',
+            ],
+            'harga' => ['required', 'integer', 'min:1'],
+            'min' => ['nullable', 'integer', 'min:0'],
+            'tampil' => ['nullable', 'boolean'],
+            'desc' => ['nullable', 'string', 'max:2000'],
+            'varian' => ['nullable', 'array'],
+            'varian.*.id' => ['nullable', 'integer'],
             'varian.*.nama' => ['required', 'string', 'max:255'],
             'varian.*.stok' => ['nullable', 'integer', 'min:0'],
-            'komp'          => ['nullable', 'array'],
-            'komp.*.id'     => ['required', 'integer'],
-            'komp.*.qty'    => ['required', 'integer', 'min:1'],
+            'komp' => ['nullable', 'array'],
+            'komp.*.id' => ['required', 'integer'],
+            'komp.*.qty' => ['required', 'integer', 'min:1'],
         ], [
-            'nama.required'  => 'Nama produk belum diisi.',
+            'nama.required' => 'Nama produk belum diisi.',
+            'kat.required' => 'Kategori belum dipilih.',
             'harga.required' => 'Harga label harus lebih dari Rp 0.',
-            'harga.min'      => 'Harga label harus lebih dari Rp 0.',
+            'harga.min' => 'Harga label harus lebih dari Rp 0.',
             'varian.*.nama.required' => 'Nama variasi belum diisi.',
         ]);
 
@@ -192,31 +210,36 @@ class AdminProductController extends Controller
             $d['jenis'] = $product->type;
         }
 
-        $category = Category::where('name', $d['kat'])->first();
-        if (!$category) {
-            $this->tolak('Kategori "' . $d['kat'] . '" tidak ditemukan.');
+        // BERUBAH: jasa tidak punya kategori (disimpan NULL)
+        if ($d['jenis'] === 'jasa') {
+            $d['category_id'] = null;
+        } else {
+            $category = Category::where('name', $d['kat'] ?? '')->first();
+            if (! $category) {
+                $this->tolak('Kategori "'.($d['kat'] ?? '').'" tidak ditemukan.');
+            }
+            $d['category_id'] = $category->id;
         }
-        $d['category_id'] = $category->id;
 
         $d['varian'] = $d['varian'] ?? [];
-        $d['komp']   = $d['komp'] ?? [];
+        $d['komp'] = $d['komp'] ?? [];
 
         if ($d['jenis'] === 'barang') {
-            if (!count($d['varian'])) {
+            if (! count($d['varian'])) {
                 $this->tolak('Barang harus punya minimal satu variasi.');
             }
             $nama = [];
             foreach ($d['varian'] as $var) {
                 $key = mb_strtolower(trim($var['nama']));
                 if (in_array($key, $nama, true)) {
-                    $this->tolak('Nama variasi "' . trim($var['nama']) . '" dobel.');
+                    $this->tolak('Nama variasi "'.trim($var['nama']).'" dobel.');
                 }
                 $nama[] = $key;
             }
         }
 
         if ($d['jenis'] === 'paket') {
-            if (!count($d['komp'])) {
+            if (! count($d['komp'])) {
                 $this->tolak('Paket harus berisi minimal satu barang.');
             }
             $ids = array_map(fn ($k) => (int) $k['id'], $d['komp']);
@@ -239,7 +262,7 @@ class AdminProductController extends Controller
                 [
                     'foto.image' => 'File foto harus berupa gambar.',
                     'foto.mimes' => 'Foto harus berformat JPG, PNG, atau WEBP.',
-                    'foto.max'   => 'Ukuran foto maksimal 5 MB.',
+                    'foto.max' => 'Ukuran foto maksimal 5 MB.',
                 ]
             );
             if ($fv->fails()) {
@@ -254,26 +277,26 @@ class AdminProductController extends Controller
     private function simpan(Request $request, array $d, ?Product $product): Product
     {
         $saved = DB::transaction(function () use ($request, $d, $product) {
-            $baru  = $product === null;
+            $baru = $product === null;
             $jenis = $d['jenis'];
 
             if ($baru) {
-                $product = new Product();
-                $product->type      = $jenis;
+                $product = new Product;
+                $product->type = $jenis;
                 $product->is_active = true;
             }
 
             $nameBerubah = $baru || $product->name !== $d['nama'];
 
-            $product->category_id = $d['category_id'];
-            $product->name        = $d['nama'];
+            $product->category_id = $d['category_id']; // NULL untuk jasa
+            $product->name = $d['nama'];
             if ($nameBerubah) {
                 $product->slug = $this->slugUnik($d['nama'], $baru ? null : $product->id);
             }
             $product->description = $d['desc'] ?? null;
-            $product->is_visible  = $jenis === 'jasa' ? false : (bool) ($d['tampil'] ?? true);
-            $product->base_price  = $d['harga'];
-            $product->min_stock   = $jenis === 'jasa' ? 0 : (int) ($d['min'] ?? 0);
+            $product->is_visible = $jenis === 'jasa' ? false : (bool) ($d['tampil'] ?? true);
+            $product->base_price = $d['harga'];
+            $product->min_stock = $jenis === 'jasa' ? 0 : (int) ($d['min'] ?? 0);
 
             if ($request->hasFile('foto') && $jenis !== 'jasa') {
                 if ($product->image_path) {
@@ -292,7 +315,7 @@ class AdminProductController extends Controller
                 // (stok diubah lewat Stok masuk / Stok opname).
                 foreach ($product->variants as $existing) {
                     $existing->update([
-                        'price'     => $d['harga'],
+                        'price' => $d['harga'],
                         'min_stock' => $min,
                     ]);
                 }
@@ -302,20 +325,20 @@ class AdminProductController extends Controller
                     ->all();
 
                 foreach ($d['varian'] as $in) {
-                    if (!empty($in['id'])) {
+                    if (! empty($in['id'])) {
                         continue; // variasi lama, sudah ditangani di atas
                     }
                     $nm = trim($in['nama']);
                     if (in_array(mb_strtolower($nm), $namaAda, true)) {
-                        $this->tolak('Variasi "' . $nm . '" sudah ada di produk ini.');
+                        $this->tolak('Variasi "'.$nm.'" sudah ada di produk ini.');
                     }
 
                     $stokAwal = (int) ($in['stok'] ?? 0);
 
                     $variant = $product->variants()->create([
-                        'name'      => $nm,
-                        'price'     => $d['harga'],
-                        'stock'     => $stokAwal,
+                        'name' => $nm,
+                        'price' => $d['harga'],
+                        'stock' => $stokAwal,
                         'min_stock' => $min,
                         'is_active' => true,
                     ]);
@@ -323,14 +346,14 @@ class AdminProductController extends Controller
                     // Catat stok awal ke riwayat stok (hanya kalau stoknya > 0)
                     if ($stokAwal > 0) {
                         StockMutation::create([
-                            'product_id'         => $product->id,
+                            'product_id' => $product->id,
                             'product_variant_id' => $variant->id,
-                            'type'               => 'initial',
-                            'quantity'           => $stokAwal,
-                            'stock_before'       => 0,
-                            'stock_after'        => $stokAwal,
-                            'reason'             => 'Stok awal',
-                            'user_id'            => $request->user()?->id,
+                            'type' => 'initial',
+                            'quantity' => $stokAwal,
+                            'stock_before' => 0,
+                            'stock_after' => $stokAwal,
+                            'reason' => 'Stok awal',
+                            'user_id' => $request->user()?->id,
                         ]);
                     }
 
@@ -345,7 +368,7 @@ class AdminProductController extends Controller
                     ProductPackageItem::create([
                         'package_id' => $product->id,
                         'variant_id' => (int) $k['id'],
-                        'quantity'   => (int) $k['qty'],
+                        'quantity' => (int) $k['qty'],
                     ]);
                 }
             }
@@ -369,7 +392,7 @@ class AdminProductController extends Controller
                 ->when($exceptId, fn ($q) => $q->where('id', '!=', $exceptId))
                 ->exists()
         ) {
-            $slug = $base . '-' . $i++;
+            $slug = $base.'-'.$i++;
         }
 
         return $slug;
@@ -379,12 +402,12 @@ class AdminProductController extends Controller
     private function simpanFoto($file): string
     {
         // Kalau ekstensi GD tidak aktif, simpan apa adanya.
-        if (!function_exists('imagecreatefromstring')) {
+        if (! function_exists('imagecreatefromstring')) {
             return $file->store('products', 'public');
         }
 
         $src = @imagecreatefromstring(file_get_contents($file->getRealPath()));
-        if (!$src) {
+        if (! $src) {
             $this->tolak('Foto tidak bisa diproses. Coba file gambar lain.');
         }
 
@@ -411,7 +434,7 @@ class AdminProductController extends Controller
         imagedestroy($src);
         imagedestroy($dst);
 
-        $path = 'products/' . Str::uuid() . '.jpg';
+        $path = 'products/'.Str::uuid().'.jpg';
         Storage::disk('public')->put($path, $bin);
 
         return $path;

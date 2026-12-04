@@ -33,7 +33,13 @@ const esc = (s) =>
         (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
     );
 const metodeLabel = (m) =>
-    m === "cash" ? "Tunai" : m === "transfer" ? "Transfer" : "Bayar nanti";
+    m === "cash"
+        ? "Tunai"
+        : m === "qris"
+          ? "QRIS"
+          : m === "transfer"
+            ? "Transfer"
+            : "Bayar nanti";
 
 const state = {
     p: "hari",
@@ -41,6 +47,7 @@ const state = {
     sampai: null,
     kat: "semua",
     bayar: "semua",
+    metode: "semua",
 };
 
 // ---- Hitung rentang tanggal ----
@@ -73,6 +80,8 @@ function getRange() {
 function filtered() {
     return TRANSACTIONS.filter((tx) => {
         if (state.bayar !== "semua" && tx.status !== state.bayar) return false;
+        if (state.metode !== "semua" && tx.metode !== state.metode)
+            return false;
         if (
             state.kat !== "semua" &&
             !tx.items.some((it) => it.kat === state.kat)
@@ -205,6 +214,19 @@ function render() {
     $("pLunas").textContent = rupiah(lunas);
     $("pBelum").textContent = rupiah(belum);
     $("pAvg").textContent = list.length ? rupiah(total / list.length) : "—";
+
+    // Ringkasan per metode bayar (tunai dan QRIS dipisah)
+    const sumMetode = (m) =>
+        list.filter((x) => x.metode === m).reduce((s, tx) => s + tx.total, 0);
+    const tunai = sumMetode("cash");
+    const qris = sumMetode("qris");
+    const nanti = sumMetode("piutang");
+    const lain = total - tunai - qris - nanti;
+    $("pTunai").textContent = rupiah(tunai);
+    $("pQris").textContent = rupiah(qris);
+    $("pNanti").textContent = rupiah(nanti);
+    $("pLain").textContent = rupiah(lain);
+    $("pLainRow").style.display = lain > 0 ? "" : "none";
 
     // Chart harian
     renderChart(list, f, t);
@@ -419,6 +441,15 @@ document.querySelectorAll("[data-bayar]").forEach((b) =>
         state.bayar = b.dataset.bayar;
         document
             .querySelectorAll("[data-bayar]")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+        render();
+    }),
+);
+document.querySelectorAll("[data-metode]").forEach((b) =>
+    b.addEventListener("click", () => {
+        state.metode = b.dataset.metode;
+        document
+            .querySelectorAll("[data-metode]")
             .forEach((x) => x.setAttribute("aria-pressed", x === b));
         render();
     }),

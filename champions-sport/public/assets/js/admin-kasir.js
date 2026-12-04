@@ -1,13 +1,15 @@
 // Data sudah diratakan oleh KasirController:
-// { id (id varian), nama, kat, harga, stok } — stok null = jasa (tanpa stok)
+// { id (id varian), nama, kat, jenis, harga, stok } — stok null = jasa (tanpa stok)
 let PRODUCTS = window.dbProducts || [];
 
 const state = {
     cat: "semua",
     cari: "",
     bayar: "langsung",
+    metode: "tunai",
     cart: {},
     totalManual: null,
+    qris: null, // { id, total, expires, timerId, pollId } selama jendela QRIS terbuka
 };
 
 const $ = (id) => document.getElementById(id);
@@ -31,9 +33,31 @@ const jumlahItem = () => Object.values(state.cart).reduce((t, q) => t + q, 0);
 const totalAkhir = () =>
     state.totalManual !== null ? state.totalManual : subtotal();
 
+// Kirim request JSON dengan token CSRF
+const csrfToken = () => {
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    return meta ? meta.getAttribute("content") : "";
+};
+const kirim = (url, method, body) =>
+    fetch(url, {
+        method: method,
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            "X-CSRF-TOKEN": csrfToken(),
+        },
+        body: body ? JSON.stringify(body) : undefined,
+    });
+const urlQris = (templat, id) => templat.replace("__ID__", id);
+
 function renderItems() {
     const list = PRODUCTS.filter((p) => {
-        if (state.cat !== "semua" && p.kat !== state.cat) return false;
+        // Filter "Jasa" dicocokkan lewat jenis produk, bukan lewat kategori
+        if (state.cat === "Jasa") {
+            if (p.jenis !== "jasa") return false;
+        } else if (state.cat !== "semua" && p.kat !== state.cat) {
+            return false;
+        }
         return (
             !state.cari ||
             (p.nama + " " + p.kat).toLowerCase().includes(state.cari)
@@ -195,6 +219,147 @@ function closeSheet() {
     $("backdrop").classList.remove("show");
 }
 
+// ---------------------------------------------------------------
+// QRIS: jendela QR, hitung mundur, dan polling status
+// ---------------------------------------------------------------
+function hentikanQris() {
+    if (!state.qris) return;
+    clearInterval(state.qris.timerId);
+    clearInterval(state.qris.pollId);
+}
+
+function tampilkanSisaWaktu() {
+    if (!state.qris) return;
+    const sisa = Math.max(0, state.qris.expires - Date.now());
+    if (sisa === 0) {
+        $("qrisTimer").textContent = "Waktu habis, menunggu konfirmasi…";
+        return;
+    }
+    const m = Math.floor(sisa / 60000);
+    const d = Math.floor((sisa % 60000) / 1000);
+    $("qrisTimer").textContent =
+        "Berlaku " + m + ":" + String(d).padStart(2, "0");
+}
+
+function bukaQris(q) {
+    state.qris = {
+        id: q.sale_id,
+        total: q.total,
+        expires: new Date(q.expires_at).getTime(),
+        timerId: null,
+        pollId: null,
+    };
+
+    $("qrisTotal").textContent = rupiah(q.total);
+    $("qrisImg").src = q.qr_url;
+    $("qrisImgWrap").hidden = false;
+    $("qrisStatus").textContent = "Menunggu pembayaran…";
+    $("qrisStatus").classList.remove("ok");
+    $("qrisErr").classList.remove("show");
+    $("qrisBatal").hidden = false;
+    $("qrisBatal").disabled = false;
+    $("qrisOverlay").hidden = false;
+    $("qrisBatal").focus();
+
+    tampilkanSisaWaktu();
+    state.qris.timerId = setInterval(tampilkanSisaWaktu, 1000);
+    state.qris.pollId = setInterval(cekStatusQris, 3000);
+}
+
+function tutupQris(pesan) {
+    hentikanQris();
+    state.qris = null;
+    $("qrisOverlay").hidden = true;
+    $("qrisImg").removeAttribute("src");
+    if (pesan) showToast(pesan, false);
+}
+
+function pembayaranDiterima() {
+    const total = state.qris ? state.qris.total : totalAkhir();
+    hentikanQris();
+    $("qrisImgWrap").hidden = true;
+    $("qrisBatal").hidden = true;
+    $("qrisTimer").textContent = "";
+    $("qrisStatus").textContent = "Pembayaran diterima";
+    $("qrisStatus").classList.add("ok");
+
+    state.cart = {};
+    resetManual();
+    $("nama").value = "";
+    state.qris = null;
+
+    showToast(
+        "<strong>Transaksi tersimpan</strong><br>" +
+            rupiah(total) +
+            " · Lunas · QRIS",
+    );
+    setTimeout(() => window.location.reload(), 1800);
+}
+
+async function cekStatusQris() {
+    if (!state.qris) return;
+    const id = state.qris.id;
+    try {
+        const res = await fetch(urlQris(window.dbKasir.statusUrl, id), {
+            headers: { Accept: "application/json" },
+            credentials: "same-origin",
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!state.qris || state.qris.id !== id) return;
+
+        if (data.status === "paid") {
+            pembayaranDiterima();
+        } else if (data.status === "expired") {
+            tutupQris(
+                "Waktu pembayaran QRIS habis. Transaksi dibatalkan dan stok dikembalikan.",
+            );
+        } else if (data.status === "cancelled") {
+            tutupQris("Transaksi QRIS dibatalkan dan stok dikembalikan.");
+        }
+    } catch (e) {
+        // Gangguan jaringan sesaat: abaikan
+    }
+}
+
+$("qrisBatal").addEventListener("click", async () => {
+    if (!state.qris) return;
+    const btn = $("qrisBatal");
+    const errBox = $("qrisErr");
+    errBox.classList.remove("show");
+    btn.disabled = true;
+
+    try {
+        const res = await kirim(
+            urlQris(window.dbKasir.batalUrl, state.qris.id),
+            "POST",
+        );
+        const data = await res.json().catch(() => null);
+
+        if (res.ok && data && data.success) {
+            if (data.status === "paid") return;
+            tutupQris("Transaksi QRIS dibatalkan dan stok dikembalikan.");
+        } else {
+            errBox.textContent =
+                (data && data.message) || "Gagal membatalkan. Coba lagi.";
+            errBox.classList.add("show");
+            btn.disabled = false;
+        }
+    } catch (e) {
+        errBox.textContent = "Gagal terhubung ke server. Coba lagi.";
+        errBox.classList.add("show");
+        btn.disabled = false;
+    }
+});
+
+// Cegah tab ditutup tanpa sengaja saat menunggu pembayaran
+window.addEventListener("beforeunload", (e) => {
+    if (state.qris) {
+        e.preventDefault();
+        e.returnValue = "";
+    }
+});
+
 // Events
 $("items").addEventListener("click", (e) => {
     const b = e.target.closest(".item");
@@ -207,15 +372,14 @@ $("cartBody").addEventListener("click", (e) => {
     b.dataset.act === "tambah" ? tambah(+b.dataset.id) : kurang(+b.dataset.id);
 });
 
-document.querySelectorAll("[data-cat]").forEach((b) =>
-    b.addEventListener("click", () => {
-        state.cat = b.dataset.cat;
-        document
-            .querySelectorAll("[data-cat]")
-            .forEach((x) => x.setAttribute("aria-pressed", x === b));
+// Filter kategori: satu dropdown pil (menggantikan baris pil lama)
+const filterKategori = $("filterKategori");
+if (filterKategori) {
+    filterKategori.addEventListener("change", () => {
+        state.cat = filterKategori.value;
         renderItems();
-    }),
-);
+    });
+}
 
 $("cari").addEventListener("input", (e) => {
     state.cari = e.target.value.trim().toLowerCase();
@@ -244,8 +408,17 @@ document.querySelectorAll("[data-bayar]").forEach((b) =>
             state.bayar === "nanti"
                 ? "Nama pelanggan (wajib untuk bayar nanti)"
                 : "Nama pelanggan (boleh kosong)";
-        // Isian HP dan catatan hanya relevan untuk bayar nanti
         $("piutangFields").hidden = state.bayar !== "nanti";
+        $("metodeField").hidden = state.bayar !== "langsung";
+    }),
+);
+
+document.querySelectorAll("[data-metode]").forEach((b) =>
+    b.addEventListener("click", () => {
+        state.metode = b.dataset.metode;
+        document
+            .querySelectorAll("[data-metode]")
+            .forEach((x) => x.setAttribute("aria-pressed", x === b));
     }),
 );
 
@@ -284,7 +457,6 @@ $("payForm").addEventListener("submit", async (e) => {
         return nama.focus();
     }
 
-    // Nomor HP boleh kosong, tapi kalau diisi harus 8-15 digit
     const hpDigits = hp.value.replace(/\D/g, "");
     if (
         state.bayar === "nanti" &&
@@ -298,7 +470,6 @@ $("payForm").addEventListener("submit", async (e) => {
         return hp.focus();
     }
 
-    // Siapkan data untuk dikirim ke Controller
     const cartData = Object.entries(state.cart).map(([id, qty]) => ({
         id: parseInt(id),
         qty: qty,
@@ -308,6 +479,7 @@ $("payForm").addEventListener("submit", async (e) => {
         cart: cartData,
         total_akhir: totalAkhir(),
         cara_bayar: state.bayar,
+        metode_bayar: state.bayar === "langsung" ? state.metode : null,
         nama: nama.value.trim(),
         hp: state.bayar === "nanti" ? hpDigits : "",
         catatan: state.bayar === "nanti" ? catatan.value.trim() : "",
@@ -320,12 +492,11 @@ $("payForm").addEventListener("submit", async (e) => {
 
     const btnSubmit = $("payForm").querySelector('button[type="submit"]');
     const originalBtnText = btnSubmit.textContent;
-    btnSubmit.textContent = "Menyimpan...";
+    btnSubmit.textContent =
+        payload.metode_bayar === "qris" ? "Membuat QR…" : "Menyimpan...";
     btnSubmit.disabled = true;
 
     try {
-        const meta = document.querySelector('meta[name="csrf-token"]');
-
         let response;
         try {
             response = await fetch(window.location.href, {
@@ -333,18 +504,16 @@ $("payForm").addEventListener("submit", async (e) => {
                 headers: {
                     "Content-Type": "application/json",
                     Accept: "application/json",
-                    "X-CSRF-TOKEN": meta ? meta.getAttribute("content") : "",
+                    "X-CSRF-TOKEN": csrfToken(),
                 },
                 body: JSON.stringify(payload),
             });
         } catch (netErr) {
-            // Benar-benar tidak bisa menghubungi server
             return tampilkanError(
                 "Gagal terhubung ke server. Periksa koneksi lalu coba lagi.",
             );
         }
 
-        // Sesi habis atau token kedaluwarsa
         if (response.status === 419 || response.status === 401) {
             return tampilkanError(
                 "Sesi sudah habis. Refresh halaman (Ctrl+F5) lalu ulangi transaksinya.",
@@ -363,10 +532,15 @@ $("payForm").addEventListener("submit", async (e) => {
         }
 
         if (response.ok && result.success) {
+            if (result.qris) {
+                bukaQris(result.qris);
+                return;
+            }
+
             const total = totalAkhir();
             const cara =
                 state.bayar === "langsung"
-                    ? "Lunas"
+                    ? "Lunas · Tunai"
                     : "Belum dibayar, atas nama " + nama.value.trim();
 
             state.cart = {};
@@ -375,7 +549,6 @@ $("payForm").addEventListener("submit", async (e) => {
             hp.value = "";
             catatan.value = "";
 
-            // Reload halaman agar stok terbaru dari database langsung ter-render
             showToast(
                 "<strong>Transaksi tersimpan</strong><br>" +
                     rupiah(total) +
@@ -384,7 +557,6 @@ $("payForm").addEventListener("submit", async (e) => {
             );
             setTimeout(() => window.location.reload(), 1500);
         } else {
-            // Pesan validasi Laravel (422) ada di result.errors
             const detail =
                 result && result.errors
                     ? Object.values(result.errors).flat()[0]
@@ -401,3 +573,15 @@ $("payForm").addEventListener("submit", async (e) => {
 
 renderItems();
 renderCart();
+
+// Saat Kasir dibuka: rapikan QRIS yang menggantung.
+if (window.dbKasir) {
+    kirim(window.dbKasir.bereskanUrl, "POST")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+            if (!d) return;
+            if (d.berubah > 0) return window.location.reload();
+            if (d.lanjut) bukaQris(d.lanjut);
+        })
+        .catch(() => {});
+}

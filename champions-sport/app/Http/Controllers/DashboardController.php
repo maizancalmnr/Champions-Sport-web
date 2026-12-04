@@ -14,8 +14,9 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // 1. Data Per Jam (Hari Ini)
-        $hourlyData = Sale::whereDate('created_at', today())
+        // 1. Data Per Jam (Hari Ini) — hanya transaksi yang sudah dibayar
+        $hourlyData = Sale::where('payment_status', 'paid')
+            ->whereDate('created_at', today())
             ->selectRaw('HOUR(created_at) as hour, SUM(total_amount) as total, COUNT(*) as trx')
             ->groupBy('hour')
             ->get()
@@ -31,9 +32,10 @@ class DashboardController extends Controller
             ];
         }
 
-        // 2. Data Harian (31 Hari Terakhir)
+        // 2. Data Harian (31 Hari Terakhir) — hanya transaksi yang sudah dibayar
         $startDate = Carbon::today()->subDays(30);
-        $dailyData = Sale::where('created_at', '>=', $startDate)
+        $dailyData = Sale::where('payment_status', 'paid')
+            ->where('created_at', '>=', $startDate)
             ->selectRaw('DATE(created_at) as date, SUM(total_amount) as total, COUNT(*) as trx')
             ->groupBy('date')
             ->get()
@@ -50,11 +52,13 @@ class DashboardController extends Controller
             ];
         }
 
-        // 3. Barang Terlaris (Hari ini, 7 hari, Bulan ini)
+        // 3. Barang Terlaris (Hari ini, 7 hari, Bulan ini) — hanya transaksi yang sudah dibayar
         $getTopItems = function($start, $end) {
             return DB::table('sale_items')
+                ->join('sales', 'sale_items.sale_id', '=', 'sales.id')
                 ->join('product_variants', 'sale_items.product_variant_id', '=', 'product_variants.id')
                 ->join('products', 'product_variants.product_id', '=', 'products.id')
+                ->where('sales.payment_status', 'paid')
                 ->whereBetween('sale_items.created_at', [$start, $end])
                 ->select('products.name as nama', DB::raw('SUM(sale_items.qty) as unit'))
                 ->groupBy('products.id', 'products.name')

@@ -14,6 +14,16 @@ class Debt extends Model
         'amount',
         'status',
         'due_date',
+        'paid_method',
+        'paid_at',
+        'pay_order_id',
+        'pay_qr_url',
+        'pay_expires_at',
+    ];
+
+    protected $casts = [
+        'paid_at'        => 'datetime',
+        'pay_expires_at' => 'datetime',
     ];
 
     public function sale()

@@ -1,11 +1,24 @@
 // Data dari PiutangController (hanya piutang yang belum lunas):
-// { id, nama, hp, tanggal (ISO), items: [{nama, qty, total}], total, catatan }
+// { id, nama, hp, tanggal (ISO), items: [{nama, qty, total}], total, catatan,
+//   qris: null | {qr_url, expires_at, total} }
 const CFG = window.dbPiutang || {};
 let DEBTS = CFG.debts || [];
+const BASE = CFG.base || "/admin/piutang";
+const CSRF =
+    (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
 
-const state = { cari: "", age: "semua" };
+const state = {
+    cari: "",
+    age: "semua",
+    bayarId: null,
+    metode: "tunai",
+    saving: false,
+    qr: null,
+};
+
 const $ = (id) => document.getElementById(id);
-const rupiah = (n) => "Rp " + n.toLocaleString("id-ID");
+const pad = (n) => String(n).padStart(2, "0");
+const rupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 const esc = (s) =>
     String(s).replace(
         /[&<>"]/g,
@@ -27,6 +40,7 @@ const fmtDate = (iso) =>
         month: "short",
         year: "numeric",
     });
+const byId = (id) => DEBTS.find((x) => x.id === id);
 
 function ageOf(d) {
     const n = daysAgo(d.tanggal);
@@ -72,6 +86,70 @@ function waLink(d) {
     return "https://wa.me/" + normHp(d.hp) + "?text=" + text;
 }
 
+// ---- Kirim ke server ----
+async function kirim(url, method, body) {
+    const opsi = {
+        method,
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            "X-CSRF-TOKEN": CSRF,
+        },
+    };
+    if (method !== "GET") opsi.body = JSON.stringify(body || {});
+
+    let res;
+    try {
+        res = await fetch(url, opsi);
+    } catch (e) {
+        throw new Error(
+            "Gagal terhubung ke server. Periksa koneksi lalu coba lagi.",
+        );
+    }
+
+    if (res.status === 419 || res.status === 401) {
+        throw new Error(
+            "Sesi sudah habis. Refresh halaman (Ctrl+F5) lalu ulangi.",
+        );
+    }
+
+    let data = null;
+    try {
+        data = await res.json();
+    } catch (e) {
+        throw new Error(
+            "Respons server tidak terbaca (kode " +
+                res.status +
+                "). Cek storage/logs/laravel.log.",
+        );
+    }
+
+    if (!res.ok) {
+        const err = new Error(
+            data.message || "Gagal (kode " + res.status + ").",
+        );
+        err.data = data;
+        throw err;
+    }
+    return data;
+}
+
+function pakaiData(data) {
+    if (data && Array.isArray(data.debts)) {
+        DEBTS = data.debts;
+        render();
+    }
+}
+
+async function muatUlang() {
+    try {
+        pakaiData(await kirim(BASE + "?data=1", "GET"));
+    } catch (e) {
+        /* abaikan, data lama tetap tampil */
+    }
+}
+
+// ---- Tampilan ----
 function renderStats() {
     const total = DEBTS.reduce((s, d) => s + d.total, 0);
     $("sTotal").textContent = rupiah(total);
@@ -138,6 +216,10 @@ function render() {
                   '" target="_blank" rel="noopener">Ingatkan via WhatsApp</a>'
                 : '<button type="button" class="btn-small wa" disabled title="Nomor HP belum diisi">Ingatkan via WhatsApp</button>';
 
+            const menungguBadge = d.qris
+                ? '<span class="due-badge warn">Menunggu QRIS</span>'
+                : "";
+
             return (
                 '<article class="debtor' +
                 (overdue ? " overdue" : "") +
@@ -170,6 +252,7 @@ function render() {
                 " · " +
                 fmtDate(d.tanggal) +
                 "</span>" +
+                menungguBadge +
                 (d.catatan
                     ? "<span><strong>Catatan:</strong> " +
                       esc(d.catatan) +
@@ -180,9 +263,11 @@ function render() {
                 itemsHTML +
                 "</div>" +
                 '<div class="debtor-actions">' +
-                '<button class="btn-small primary" data-act="paid" data-id="' +
+                '<button class="btn-small primary" data-act="bayar" data-id="' +
                 d.id +
-                '">Tandai lunas</button>' +
+                '">' +
+                (d.qris ? "Lihat QR" : "Bayar") +
+                "</button>" +
                 wa +
                 "</div>" +
                 "</article>"
@@ -203,93 +288,236 @@ function toastError(pesan) {
     toast("<strong>Gagal</strong><br>" + esc(pesan));
 }
 
-// Tandai lunas -> simpan ke database
-$("list").addEventListener("click", async (e) => {
-    const b = e.target.closest("[data-act='paid']");
-    if (!b || b.disabled) return;
-    const id = +b.dataset.id;
-    const d = DEBTS.find((x) => x.id === id);
+// ---- Dialog pembayaran ----
+function failBayar(msg) {
+    $("errBayar").textContent = msg;
+    $("errBayar").classList.add("show");
+}
+
+function setMetode(m) {
+    state.metode = m;
+    document
+        .querySelectorAll("#metodeBayar [data-metode]")
+        .forEach((x) => x.setAttribute("aria-pressed", x.dataset.metode === m));
+    $("bayarBtn").textContent = m === "qris" ? "Buat QR" : "Terima tunai";
+}
+
+$("metodeBayar").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-metode]");
+    if (b) setMetode(b.dataset.metode);
+});
+
+function openBayar(id) {
+    const d = byId(id);
     if (!d) return;
 
-    if (
-        !confirm(
-            "Tandai piutang " +
-                d.nama +
-                " (" +
-                rupiah(d.total) +
-                ") sudah lunas?",
+    state.bayarId = id;
+    setMetode("tunai");
+
+    $("errBayar").classList.remove("show");
+    $("bNama").textContent = d.nama;
+
+    const jumlahItem = d.items.reduce((s, it) => s + it.qty, 0);
+
+    $("bInfo").textContent =
+        jumlahItem + " item · transaksi " + fmtDate(d.tanggal);
+
+    // Tampilkan rincian barang yang diutang
+    $("bItems").innerHTML = d.items
+        .map(
+            (it) => `
+                <div class="bayar-item">
+                    <div class="bayar-item-info">
+                        <span class="bayar-item-nama">${esc(it.nama)}</span>
+                        <span class="bayar-item-qty">${it.qty} buah</span>
+                    </div>
+                    <span class="bayar-item-total">${rupiah(it.total)}</span>
+                </div>
+            `,
         )
-    )
-        return;
+        .join("");
 
-    const teksAsli = b.textContent;
-    b.disabled = true;
-    b.textContent = "Menyimpan...";
+    $("bTotal").textContent = rupiah(d.total);
+    $("bayarBtn").disabled = d.total < 1;
 
-    const pulihkanTombol = () => {
-        b.disabled = false;
-        b.textContent = teksAsli;
+    $("dlgBayar").showModal();
+}
+
+$("closeBayar").addEventListener("click", () => $("dlgBayar").close());
+$("batalBayar").addEventListener("click", () => $("dlgBayar").close());
+
+$("bayarBtn").addEventListener("click", async () => {
+    if (state.saving) return;
+    const id = state.bayarId;
+    const metode = state.metode;
+    const d = byId(id);
+    if (!d) return;
+
+    $("errBayar").classList.remove("show");
+    state.saving = true;
+    $("bayarBtn").disabled = true;
+
+    try {
+        const data = await kirim(BASE + "/" + id + "/bayar", "POST", {
+            metode,
+        });
+        pakaiData(data);
+        $("dlgBayar").close();
+
+        if (metode === "qris" && data.qris) {
+            openQrWindow(id, d.nama, data.qris);
+        } else {
+            toast(
+                "<strong>Piutang lunas (tunai)</strong><br>" +
+                    esc(d.nama) +
+                    " · " +
+                    rupiah(d.total),
+            );
+        }
+    } catch (err) {
+        if (err.data && err.data.debts) pakaiData(err.data);
+        failBayar(err.message);
+    } finally {
+        state.saving = false;
+        $("bayarBtn").disabled = false;
+    }
+});
+
+// ---- Jendela QRIS ----
+function stopQr() {
+    const q = state.qr;
+    if (!q) return;
+    clearInterval(q.poll);
+    clearInterval(q.tick);
+    state.qr = null;
+}
+
+function openQrWindow(debtId, nama, qris) {
+    stopQr();
+
+    state.qr = {
+        debtId,
+        nama,
+        total: qris.total,
+        expires: new Date(qris.expires_at).getTime(),
+        poll: null,
+        tick: null,
+        busy: false,
+        cekExpire: false,
     };
 
-    const meta = document.querySelector('meta[name="csrf-token"]');
-    const url = (CFG.lunasUrl || "").replace("__ID__", id);
+    $("errQr").classList.remove("show");
+    $("qNama").textContent = nama;
+    $("qTotal").textContent = rupiah(qris.total);
+    $("qImg").src = qris.qr_url || "";
+    $("qBatal").disabled = false;
 
-    let response;
+    tickQr();
+    state.qr.tick = setInterval(tickQr, 1000);
+    state.qr.poll = setInterval(pollQr, 3000);
+
+    if (!$("dlgQr").open) $("dlgQr").showModal();
+}
+
+function tickQr() {
+    const q = state.qr;
+    if (!q) return;
+    const sisa = Math.max(0, Math.floor((q.expires - Date.now()) / 1000));
+    $("qTimer").textContent =
+        sisa > 0
+            ? "Berlaku " + pad(Math.floor(sisa / 60)) + ":" + pad(sisa % 60)
+            : "QR sudah kedaluwarsa";
+
+    if (sisa === 0 && !q.cekExpire) {
+        q.cekExpire = true;
+        cekKedaluwarsa();
+    }
+}
+
+async function cekKedaluwarsa() {
     try {
-        response = await fetch(url, {
-            method: "PATCH",
-            headers: {
-                Accept: "application/json",
-                "X-CSRF-TOKEN": meta ? meta.getAttribute("content") : "",
-            },
-        });
-    } catch (netErr) {
-        pulihkanTombol();
-        return toastError(
-            "Gagal terhubung ke server. Periksa koneksi lalu coba lagi.",
-        );
+        await kirim(BASE + "/bereskan", "POST");
+    } catch (e) {
+        /* abaikan */
     }
+    await akhiriQr();
+}
 
-    if (response.status === 419 || response.status === 401) {
-        pulihkanTombol();
-        return toastError(
-            "Sesi sudah habis. Refresh halaman (Ctrl+F5) lalu ulangi.",
-        );
-    }
-
-    let result = null;
+async function pollQr() {
+    const q = state.qr;
+    if (!q || q.busy) return;
+    q.busy = true;
     try {
-        result = await response.json();
-    } catch (parseErr) {
-        pulihkanTombol();
-        return toastError(
-            "Respons server tidak terbaca (kode " +
-                response.status +
-                "). Cek storage/logs/laravel.log.",
-        );
+        const r = await kirim(BASE + "/" + q.debtId + "/status", "GET");
+        if (state.qr !== q) return;
+        if (r.status === "lunas" || r.status === "batal") await akhiriQr();
+    } catch (e) {
+        /* gangguan sesaat */
+    } finally {
+        q.busy = false;
     }
+}
 
-    if (response.ok && result.success) {
-        DEBTS = DEBTS.filter((x) => x.id !== id);
-        render();
+async function akhiriQr() {
+    const q = state.qr;
+    if (!q) return;
+    const { debtId, nama, total } = q;
+
+    stopQr();
+    if ($("dlgQr").open) $("dlgQr").close();
+    await muatUlang();
+
+    // Kalau sudah tidak ada di daftar piutang, berarti sudah lunas
+    if (!byId(debtId)) {
         toast(
-            "<strong>Piutang lunas</strong><br>" +
-                esc(d.nama) +
+            "<strong>Pembayaran QRIS diterima</strong><br>" +
+                esc(nama) +
                 " · " +
-                rupiah(d.total),
+                rupiah(total),
         );
-        return;
+    } else {
+        toast(
+            "<strong>QRIS tidak jadi dibayar</strong><br>Piutang masih belum lunas.",
+        );
     }
+}
 
-    // Sudah lunas dari tab lain: buang kartunya dari daftar
-    if (result && result.sudah_lunas) {
-        DEBTS = DEBTS.filter((x) => x.id !== id);
-        render();
-        return toast("<strong>Sudah lunas</strong><br>" + esc(d.nama));
+$("qBatal").addEventListener("click", async () => {
+    const q = state.qr;
+    if (!q) return;
+    $("qBatal").disabled = true;
+    $("errQr").classList.remove("show");
+    try {
+        await kirim(BASE + "/" + q.debtId + "/batal", "POST");
+        await akhiriQr();
+    } catch (e) {
+        if (e.data && e.data.debts) pakaiData(e.data);
+        $("errQr").textContent = e.message;
+        $("errQr").classList.add("show");
+        $("qBatal").disabled = false;
+        // Kalau ternyata sudah lunas, jendela ditutup
+        if (!byId(q.debtId)) await akhiriQr();
     }
+});
 
-    pulihkanTombol();
-    toastError(result.message || "Terjadi kesalahan sistem.");
+$("closeQr").addEventListener("click", () => {
+    $("dlgQr").close();
+    toast(
+        "QR masih berlaku. Buka lagi lewat tombol <strong>Lihat QR</strong>.",
+    );
+});
+
+$("dlgQr").addEventListener("close", stopQr);
+
+// ---- Event daftar ----
+$("list").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act='bayar']");
+    if (!b || b.disabled) return;
+    const d = byId(+b.dataset.id);
+    if (!d) return;
+
+    if (d.qris) openQrWindow(d.id, d.nama, d.qris);
+    else openBayar(d.id);
 });
 
 $("cari").addEventListener("input", (e) => {
@@ -307,4 +535,12 @@ document.querySelectorAll("[data-age]").forEach((b) =>
     }),
 );
 
+// ---- Mulai ----
 render();
+
+// Bereskan QRIS yang menggantung (sudah dibayar / kedaluwarsa) lalu segarkan
+kirim(BASE + "/bereskan", "POST")
+    .then((r) => {
+        if (r && r.berubah > 0) return muatUlang();
+    })
+    .catch(() => {});
