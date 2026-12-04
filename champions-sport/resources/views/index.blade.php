@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="{{ asset('assets/img/favicon.png') }}" />
-    <title>Champions - Made for the next point</title>
+    <title>Champions Sports Gowa | Badminton Gear &amp; Stringing</title>
+    <meta
+      name="description"
+      content="Toko perlengkapan badminton di Gowa. Raket, kok, sepatu, pakaian, dan jasa pasang senar raket."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,7 +64,7 @@
       </div>
     @endif
 
-    <section class="hero">
+    <section class="hero" lang="en">
       <div class="hero-image-wrapper">
         <img
           src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=2070&auto=format&fit=crop"
@@ -69,12 +73,12 @@
       </div>
 
       <div class="hero-content">
-        <div class="hero-subtitle">Built for the game. Made for you.</div>
-        <h1>Made for<br />the next point.</h1>
-        <p>Exceptional gear. Expert stringing. An edge in every rally.</p>
+        <div class="hero-subtitle">Badminton gear and racket stringing in Gowa.</div>
+        <h1>Made for<br />the next <span class="hero-accent">point</span>.</h1>
+        <p>Original gear and in-store racket stringing, all in one place.</p>
         <!-- Link tombol hero diperbaiki -->
         <a href="{{ url('/katalog') }}" class="btn-primary">
-          Find your edge
+          Shop the collection
           <svg
             width="16"
             height="16"
@@ -92,8 +96,8 @@
       </div>
 
       <div class="floating-card left ios-glass">
-        <h4>Engineered to fly</h4>
-        <p>Precision.<br />In every feather.</p>
+        <h4>Shuttlecocks</h4>
+        <p>Feather and nylon, in stock.</p>
         <svg
           class="arrow-icon"
           viewBox="0 0 24 24"
@@ -107,10 +111,10 @@
       </div>
 
       <div class="floating-card right ios-glass">
-        <h4>Your game, elevated</h4>
+        <h4>Genuine products</h4>
         <p style="font-size: 2rem; font-weight: 500">100%</p>
         <p style="font-size: 0.85rem; color: var(--text-muted)">
-          Authentic. Always.
+          Every item is original.
         </p>
         <svg
           class="arrow-icon"
@@ -125,27 +129,27 @@
       </div>
 
       <div class="ticker-bar ios-glass">
-        <div class="ticker-item">✦ Authentic performance gear</div>
-        <div class="ticker-item">✦ Expert racket stringing</div>
-        <div class="ticker-item">✦ In-store pickup available</div>
+        <div class="ticker-item">✦ Original gear</div>
+        <div class="ticker-item">✦ Racket stringing</div>
+        <div class="ticker-item">✦ Pickup in store</div>
       </div>
     </section>
 
     <section class="container">
       <div class="section-header scroll-item">
         <div>
-          <div class="section-tag">01 / Find your discipline</div>
-          <h2>A game for every ambition.</h2>
+          <div class="section-tag">01 / Pilih kebutuhanmu</div>
+          <h2>Apa pun kebutuhanmu di lapangan.</h2>
         </div>
         <!-- Link explore diperbaiki -->
-        <a href="{{ url('/katalog') }}" class="link-arrow">Explore all sports ↗</a>
+        <a href="{{ url('/katalog') }}" class="link-arrow">Lihat semua olahraga ↗</a>
       </div>
 
       <div class="category-grid scroll-group">
         <!-- Link kategori diperbaiki -->
         <a href="{{ url('/katalog') }}?kategori={{ urlencode('Raket') }}" class="category-card scroll-item">
           <img
-            src="https://images.unsplash.com/photo-1613918431703-aa50889e3be9?q=80&w=800&auto=format&fit=crop"
+            src="{{ asset('assets/img/disiplin/badminton.jpg') }}"
             alt="Badminton"
           />
           <svg
@@ -160,13 +164,13 @@
           </svg>
           <div class="category-card-content">
             <h3>Badminton</h3>
-            <p>Rackets, shuttles & store</p>
+            <p>Raket, shuttlecock, dan lainnya</p>
           </div>
         </a>
        <a href="{{ url('/katalog') }}?kategori={{ urlencode('Sepatu') }}" class="category-card scroll-item">
           <img
-            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop"
-            alt="Shoes"
+            src="{{ asset('assets/img/disiplin/shoes.jpg') }}"
+            alt="Sepatu"
           />
           <svg
             class="arrow"
@@ -179,14 +183,14 @@
             <polyline points="7 7 17 7 17 17"></polyline>
           </svg>
           <div class="category-card-content">
-            <h3>Shoes</h3>
-            <p>Made to move</p>
+            <h3>Sepatu</h3>
+            <p>Sepatu badminton, futsal dan lainnya</p>
           </div>
         </a>
         <a href="{{ url('/katalog') }}?kategori={{ urlencode('Pakaian') }}" class="category-card scroll-item">
           <img
-            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop"
-            alt="Apparel"
+            src="{{ asset('assets/img/disiplin/apparel.jpg') }}"
+            alt="Pakaian"
           />
           <svg
             class="arrow"
@@ -199,14 +203,14 @@
             <polyline points="7 7 17 7 17 17"></polyline>
           </svg>
           <div class="category-card-content">
-            <h3>Apparel</h3>
-            <p>Performance, refined</p>
+            <h3>Pakaian</h3>
+            <p>jersey, celana, jacket dan lainnya</p>
           </div>
         </a>
-        <a href="{{ url('/katalog') }}?kategori={{ urlencode('Pakaian') }}" class="category-card scroll-item">
+        <a href="{{ url('/katalog') }}?kategori={{ urlencode('Tas & aksesori') }}" class="category-card scroll-item">
           <img
-            src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=800&auto=format&fit=crop"
-            alt="Accessories"
+            src="{{ asset('assets/img/disiplin/accessories.jpg') }}"
+            alt="Aksesori"
           />
           <svg
             class="arrow"
@@ -219,14 +223,14 @@
             <polyline points="7 7 17 7 17 17"></polyline>
           </svg>
           <div class="category-card-content">
-            <h3>Accessories</h3>
-            <p>Grip, bags, essentials</p>
+            <h3>Aksesori</h3>
+            <p>Grip, tas, dan aksesori lainnya</p>
           </div>
         </a>
         <a href="{{ url('/katalog') }}?kategori={{ urlencode('Olahraga lainnya') }}" class="category-card scroll-item">
           <img
-            src="https://images.unsplash.com/photo-1519861531473-9200262188bf?q=80&w=800&auto=format&fit=crop"
-            alt="Other sports"
+            src="{{ asset('assets/img/disiplin/other-sports.jpg') }}"
+            alt="Olahraga lain"
           />
           <svg
             class="arrow"
@@ -239,8 +243,8 @@
             <polyline points="7 7 17 7 17 17"></polyline>
           </svg>
           <div class="category-card-content">
-            <h3>Other sports</h3>
-            <p>Beyond the court</p>
+            <h3>Olahraga lain</h3>
+            <p>Selain badminton</p>
           </div>
         </a>
       </div>
@@ -249,16 +253,16 @@
     <section class="container">
       <div class="section-header scroll-item">
         <div>
-          <div class="section-tag">02 / The Champions Edit</div>
-          <h2>Exceptional by design.</h2>
-          <p>Considered gear. Uncompromising performance.</p>
+          <div class="section-tag">02 / Pilihan Champions</div>
+          <h2>Dipilih dengan teliti.</h2>
+          <p>Perlengkapan untuk permainan yang serius.</p>
         </div>
         <!-- Link shop all diperbaiki -->
         <a
           href="{{ url('/katalog') }}"
           class="btn-outline"
           style="padding: 0.75rem 1.5rem"
-          >Shop all products ↗</a
+          >Lihat semua produk ↗</a
         >
       </div>
 
@@ -303,28 +307,28 @@
       <div class="split-section scroll-group">
         <div class="split-image scroll-item">
           <img
-            src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=1000&auto=format&fit=crop"
-            alt="Stringing Machine"
+            src="{{ asset('assets/img/stringing-studio.jpg') }}"
+            alt="Mesin pasang senar"
           />
         </div>
         <div class="split-content scroll-item">
-          <div class="section-tag">03 / The Stringing Studio</div>
-          <h2>Your tension.<br />Your advantage.</h2>
+          <div class="section-tag">03 / Pasang senar</div>
+          <h2>Tarikanmu,<br />keunggulanmu.</h2>
           <p>
-            A fresh feel. A sharper response. Fine-tune your racket with expert
-            stringing, tailored to the way you play.
+            Senar baru membuat pukulan terasa lebih segar dan responsif. Pasang
+            senar raketmu sesuai gaya mainmu, dikerjakan oleh ahlinya.
           </p>
 
           <div class="steps">
-            <div class="step"><span>01</span> Choose your string</div>
-            <div class="step"><span>02</span> Set your tension</div>
-            <div class="step"><span>03</span> Own the court</div>
+            <div class="step"><span>01</span> Pilih senar</div>
+            <div class="step"><span>02</span> Tentukan tarikan</div>
+            <div class="step"><span>03</span> Kembali ke lapangan</div>
           </div>
 
           <div class="btn-group">
             <!-- Link senar diperbaiki -->
             <a href="{{ url('/senar') }}" class="btn-primary">
-              Explore stringing
+              Lihat layanan 
               <svg
                 width="16"
                 height="16"
@@ -338,7 +342,7 @@
               </svg>
             </a>
             <span style="font-size: 0.85rem; color: var(--text-muted)"
-              >Professional care. Personal feel.</span
+              >Dikerjakan profesional, disesuaikan denganmu.</span
             >
           </div>
         </div>
@@ -348,36 +352,36 @@
     <section class="container">
       <div class="split-section scroll-group">
         <div class="split-content scroll-item">
-          <div class="section-tag">04 / More than a sports store</div>
-          <h2>Good gear.<br />Great company.</h2>
+          <div class="section-tag">04 / Lebih dari sekadar toko olahraga</div>
+          <h2>Barang bagus,<br />dan autentik.</h2>
           <p>
-            Come for the gear. Stay for the game. Discover your next favourite
-            racket with people who know the difference.
+            Datang untuk cari perlengkapan, betah untuk ngobrol soal main.
+            Temukan raket favoritmu berikutnya bersama orang yang paham bedanya.
           </p>
 
           <div class="store-tags">
-            <span class="store-tag">Expert advice</span>
-            <span class="store-tag">Try before you buy</span>
-            <span class="store-tag">Stringing in store</span>
+            <span class="store-tag">Saran dari ahlinya</span>
+            <span class="store-tag">Boleh dicoba dulu</span>
+            <span class="store-tag">Pasang senar di tempat</span>
           </div>
 
           <div class="store-details">
             <div>
-              <h4>Find us</h4>
+              <h4>Alamat</h4>
               <p>
                 Jl. H. Agus Salim No.16, Bonto Bontoa, Somba Opu,<br />Kabupaten
                 Gowa
               </p>
             </div>
             <div>
-              <h4>Opening hours</h4>
-              <p>Mon-Sat: 10am-8pm<br />Sunday: 11am-6pm</p>
+              <h4>Jam buka</h4>
+              <p>Senin sampai Sabtu: 10.00 sampai 20.00<br />Minggu: 11.00 sampai 18.00</p>
             </div>
           </div>
 
           <!-- Link toko diperbaiki -->
           <a href="{{ url('/toko-kami') }}" class="btn-outline">
-            Visit our store
+            Datang ke toko
             <svg
               width="16"
               height="16"
@@ -393,8 +397,8 @@
         </div>
         <div class="split-image scroll-item" style="aspect-ratio: 4/3">
           <img
-            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1000&auto=format&fit=crop"
-            alt="Store Interior"
+            src="{{ asset('assets/img/tentang-toko.jpg') }}"
+            alt="Bagian dalam toko"
           />
         </div>
       </div>
@@ -403,7 +407,7 @@
     <footer class="container">
       <div class="footer-top scroll-item">
         <div>
-          <h2>Keep your game one step ahead.</h2>
+          <h2>Tetap selangkah di depan.</h2>
           <p
             style="
               color: var(--text-muted);
@@ -411,33 +415,31 @@
               margin-top: 0.5rem;
             "
           >
-            New drops, expert advice, and a little competitive advantage.
+            Info barang baru dan saran dari ahlinya.
           </p>
         </div>
         <!-- Link login diperbaiki -->
-        <a href="{{ url('/login') }}" class="btn-primary">Join the club ↗</a>
+        <a href="{{ url('/login') }}" class="btn-primary">bergabung ↗</a>
       </div>
 
       <div class="footer-grid">
         <div class="footer-col"></div>
         <div class="footer-col">
-          <h4>Explore</h4>
+          <h4>Jelajahi</h4>
           <ul>
-            <li><a href="{{ url('/katalog') }}">Shop all gear</a></li>
-            <li><a href="{{ url('/senar') }}">Stringing service</a></li>
-            <li><a href="{{ url('/toko-kami') }}">Our store</a></li>
+            <li><a href="{{ url('/katalog') }}">Semua perlengkapan</a></li>
+            <li><a href="{{ url('/senar') }}">Layanan pasang senar</a></li>
+            <li><a href="{{ url('/toko-kami') }}">Toko kami</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Need a hand?</h4>
+          <h4>Butuh bantuan?</h4>
           <ul>
-            <li><a href="{{ url('/toko-kami') }}">Shipping &amp; returns</a></li>
-            <li><a href="{{ url('/katalog') }}">Product care</a></li>
-            <li><a href="{{ url('/toko-kami') }}">Contact us</a></li>
+            <li><a href="{{ url('/toko-kami') }}">Hubungi kami</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Let's talk</h4>
+          <h4>Kontak</h4>
           <p>hello@championsports.example</p>
           <p>+62 8523 4563 196</p>
           <p>
@@ -458,11 +460,7 @@
           />
         </a>
         <div style="font-size: 0.8rem">
-          © 2026 Champions Sports. All rights reserved.
-        </div>
-        <div class="legal-links">
-          <a href="{{ url('/toko-kami') }}">Privacy policy</a>
-          <a href="{{ url('/toko-kami') }}">Terms of use</a>
+          © 2026 Champions Sports. Hak cipta dilindungi.
         </div>
       </div>
     </footer>

@@ -352,11 +352,6 @@
           <address>
             Champions Sports Gowa, Jl. H. Agus Salim No.16, Somba Opu
           </address>
-          <!-- Link footer diperbaiki -->
-          <div class="legal-links">
-            <a href="{{ url('/toko-kami') }}">Kebijakan privasi</a>
-            <a href="{{ url('/toko-kami') }}">Syarat penggunaan</a>
-          </div>
         </div>
       </div>
     </footer>

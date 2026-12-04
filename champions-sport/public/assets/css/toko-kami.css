@@ -105,6 +105,7 @@ header {
 /* Menu yang sedang aktif: muncul pil iOS (tanpa garis bawah) */
 .nav-links a[aria-current="page"] {
     background: rgba(255, 255, 255, 0.15);
+    color: var(--accent-text);
     opacity: 1;
 }
 
@@ -251,8 +252,8 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: var(--text-main);
-    color: var(--bg-color);
+    background: var(--accent);
+    color: var(--accent-ink);
     padding: 0.85rem 1.6rem;
     border-radius: var(--radius-pill);
     font-weight: 500;
@@ -356,7 +357,7 @@ header {
     font-size: 0.75rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--accent-text);
     margin-bottom: 1rem;
 }
 
@@ -445,6 +446,10 @@ footer {
     gap: 1.5rem;
 }
 
+.legal-links a:hover {
+    color: var(--accent-text);
+}
+
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
@@ -505,7 +510,7 @@ footer {
         grid-template-columns: 1fr;
     }
     .gallery {
-        grid-template-rows: repeat(5, 200px);
+        grid-template-rows: repeat(3, 200px);
     }
     .gallery figure:nth-child(1) {
         grid-column: span 2;

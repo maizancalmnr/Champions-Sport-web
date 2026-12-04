@@ -113,6 +113,7 @@ header {
 /* Menu yang sedang aktif: muncul pil iOS (tanpa garis bawah) */
 .nav-links a[aria-current="page"] {
     background: rgba(255, 255, 255, 0.15);
+    color: var(--accent-text);
     opacity: 1;
 }
 
@@ -387,7 +388,7 @@ main::before {
     border-radius: var(--radius-sm);
     overflow: hidden;
     margin-bottom: 1.25rem;
-    background: #000;
+    background: var(--surface-color);
 }
 
 .product-image img {
@@ -438,6 +439,7 @@ main::before {
 .product-price {
     font-size: 1.1rem;
     font-weight: 500;
+    color: var(--accent-text);
 }
 
 .detail-link {
@@ -455,6 +457,8 @@ main::before {
 
 .product-card:hover .detail-link {
     transform: scale(1.1);
+    background: var(--accent-ink);
+    color: var(--accent-text);
 }
 
 .detail-link svg {
@@ -542,8 +546,8 @@ main::before {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background-color: var(--text-main);
-    color: var(--bg-color);
+    background-color: var(--accent);
+    color: var(--accent-ink);
     padding: 1rem 2rem;
     border-radius: var(--radius-pill);
     font-weight: 500;
@@ -577,6 +581,10 @@ footer {
 .legal-links {
     display: flex;
     gap: 1.5rem;
+}
+
+.legal-links a:hover {
+    color: var(--accent-text);
 }
 
 .sr-only {

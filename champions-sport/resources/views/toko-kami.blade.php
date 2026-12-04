@@ -138,32 +138,26 @@
         <div class="gallery">
           <figure>
             <img
-              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop"
-              alt="Tampak depan toko"
+              src="{{ asset('assets/img/tentang-toko.jpg') }}"
+              alt="Interior toko"
             />
           </figure>
           <figure>
             <img
-              src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?q=80&w=800&auto=format&fit=crop"
-              alt="Raket dan senar di rak"
+              src="{{ asset('assets/img/stringing-studio.jpg') }}"
+              alt="Mesin stringing"
             />
           </figure>
           <figure>
             <img
-              src="https://images.unsplash.com/photo-1613918431703-aa50889e3be9?q=80&w=800&auto=format&fit=crop"
-              alt="Raket bulutangkis"
+              src="{{ asset('assets/img/disiplin/badminton.jpg') }}"
+              alt="Badminton"
             />
           </figure>
           <figure>
             <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop"
-              alt="Sepatu olahraga"
-            />
-          </figure>
-          <figure>
-            <img
-              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop"
-              alt="Pakaian olahraga"
+              src="{{ asset('assets/img/disiplin/shoes.jpg') }}"
+              alt="Sepatu"
             />
           </figure>
         </div>
@@ -238,11 +232,6 @@
           <address>
             Champions Sports Gowa, Jl. H. Agus Salim No.16, Somba Opu
           </address>
-          <!-- Link footer diperbaiki -->
-          <div class="legal-links">
-            <a href="{{ url('/toko-kami') }}">Kebijakan privasi</a>
-            <a href="{{ url('/toko-kami') }}">Syarat penggunaan</a>
-          </div>
         </div>
       </div>
     </footer>

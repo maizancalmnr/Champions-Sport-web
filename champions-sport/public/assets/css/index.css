@@ -36,7 +36,7 @@ button {
   font-size: 0.75rem;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--accent-text);
   margin-bottom: 1rem;
   margin-top: 2.5rem;
 }
@@ -113,6 +113,7 @@ header {
 /* Menu yang sedang aktif: muncul pil iOS (tanpa garis bawah) */
 .nav-links a[aria-current="page"] {
   background: rgba(255, 255, 255, 0.15);
+  color: var(--accent-text);
   opacity: 1;
 }
 
@@ -195,6 +196,11 @@ header {
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
 }
 
+/* Satu kata kunci pada judul hero diberi warna aksen */
+.hero h1 .hero-accent {
+  color: var(--accent-text);
+}
+
 .hero p {
   color: #cccccc;
   font-size: 1.1rem;
@@ -206,8 +212,8 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--text-main);
-  color: var(--bg-color);
+  background-color: var(--accent);
+  color: var(--accent-ink);
   padding: 1rem 2rem;
   border-radius: var(--radius-pill);
   font-weight: 500;
@@ -237,7 +243,7 @@ header {
 .hero-image-wrapper img {
   width: 700px;
   opacity: 0.9;
-  filter: grayscale(100%) contrast(1.2);
+  filter: contrast(1.05);
   transform: rotate(-15deg) translateY(5%);
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 50%);
   -webkit-mask-image: radial-gradient(
@@ -366,14 +372,31 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.4;
+  opacity: 0.75;
   transition:
     opacity 0.3s,
     transform 0.3s;
 }
 
+/* Gradasi gelap tipis di bawah kartu supaya teks putih tetap terbaca */
+.category-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(20, 23, 28, 0.85) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
 .category-card:hover img {
-  opacity: 0.6;
+  opacity: 0.9;
   transform: scale(1.05);
 }
 
@@ -489,7 +512,7 @@ section {
   border-radius: var(--radius-sm);
   overflow: hidden;
   margin-bottom: 1.5rem;
-  background: #000;
+  background: var(--surface-color);
 }
 
 .product-image img {
@@ -539,6 +562,7 @@ section {
 .product-price {
   font-size: 1.1rem;
   font-weight: 500;
+  color: var(--accent-text);
 }
 
 .add-btn {
@@ -556,6 +580,8 @@ section {
 
 .add-btn:hover {
   transform: scale(1.1);
+  background: var(--accent-ink);
+  color: var(--accent-text);
 }
 
 .notify-btn {
@@ -729,6 +755,10 @@ footer {
   color: var(--text-main);
 }
 
+.footer-col ul li a:hover {
+  color: var(--accent-text);
+}
+
 .footer-col p {
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
@@ -750,6 +780,10 @@ footer {
   display: flex;
   gap: 1.5rem;
   padding-bottom: 20px;
+}
+
+.legal-links a:hover {
+  color: var(--accent-text);
 }
 
 @media (max-width: 1024px) {

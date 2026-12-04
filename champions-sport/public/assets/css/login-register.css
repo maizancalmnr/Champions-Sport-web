@@ -99,6 +99,7 @@ header {
 /* Menu yang sedang aktif: muncul pil iOS (tanpa garis bawah) */
 .nav-links a[aria-current="page"] {
   background: rgba(255, 255, 255, 0.15);
+  color: var(--accent-text);
   opacity: 1;
 }
 
@@ -378,8 +379,8 @@ main::after {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--text-main);
-  color: var(--bg-color);
+  background-color: var(--accent);
+  color: var(--accent-ink);
   padding: 0.85rem 2rem;
   border-radius: var(--radius-pill);
   font-weight: 500;
